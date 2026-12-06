@@ -32,7 +32,7 @@
   body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg);
-    background-image: 
+    background-image:
       radial-gradient(circle at 50% 0%, rgba(255, 42, 85, 0.14), transparent 55%),
       linear-gradient(to bottom, #08080a, #0e0e13);
     color: var(--text);
@@ -53,7 +53,6 @@
     gap: 12px;
   }
 
-  /* Header */
   .topbar {
     display: flex;
     align-items: center;
@@ -135,7 +134,6 @@
   }
   .icon-btn:active { transform: scale(0.94); }
 
-  /* Cards & Panels */
   .panel {
     background: var(--surface);
     border: 1px solid var(--card-border);
@@ -240,7 +238,6 @@
   }
   .divider span { padding: 0 10px; }
 
-  /* Room Code Banner */
   .room-banner {
     background: linear-gradient(135deg, #1b1522, #14141b);
     border: 1px dashed var(--accent);
@@ -258,7 +255,6 @@
     color: var(--accent);
   }
 
-  /* Scenario Box */
   .scenario-card {
     background: linear-gradient(145deg, #1b1418, #131318);
     border: 1px solid rgba(255, 42, 85, 0.35);
@@ -298,7 +294,6 @@
     color: var(--amber);
   }
 
-  /* Player List in Lobby */
   .player-chip-list {
     display: flex;
     flex-direction: column;
@@ -338,7 +333,6 @@
     font-weight: 800;
   }
 
-  /* My Secret Dossier */
   .dossier-grid {
     display: flex;
     flex-direction: column;
@@ -388,6 +382,10 @@
     cursor: pointer;
     white-space: nowrap;
   }
+  .reveal-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
   .revealed-tag {
     font-size: 10px;
     font-weight: 800;
@@ -396,7 +394,6 @@
     white-space: nowrap;
   }
 
-  /* Special Action Card */
   .special-box {
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(255, 42, 85, 0.12));
     border: 1px solid rgba(168, 85, 247, 0.5);
@@ -418,7 +415,6 @@
     line-height: 1.4;
   }
 
-  /* Table Players Board */
   .board-player {
     background: #16161d;
     border: 1px solid var(--card-border);
@@ -437,6 +433,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
   }
   .board-traits {
     display: grid;
@@ -474,7 +471,6 @@
     font-style: italic;
   }
 
-  /* Troll Reactions & Log */
   .troll-bar {
     display: flex;
     gap: 5px;
@@ -516,7 +512,6 @@
     line-height: 1.35;
   }
 
-  /* Bottom Navigation */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -550,7 +545,6 @@
     border-color: var(--accent);
   }
 
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -576,7 +570,6 @@
     gap: 12px;
   }
 
-  /* Toast */
   .toast {
     position: fixed;
     top: 58px;
@@ -603,7 +596,6 @@
 <div class="toast" id="toast"></div>
 
 <div class="app-shell">
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">18+ TROLL</span>
@@ -624,7 +616,7 @@
       <span>☢️ Jo'ralar Bunkeri (Shafqatsiz Rejim)</span>
     </div>
     <p style="font-size:12.5px; color:var(--muted); line-height:1.45;">
-      Hech kimni ayab o'tirish yo'q! O'z telefoningdan kir, jo'ralaringni maksimal darajada troll qil, pazorini chiqar va bunkerga kirish uchun kurash.
+      Hech kimni ayab o'tirish yo'q! O'z telefoningdan kir, dalbayob jo'ralaringni maksimal darajada troll qil, pazorini chiqar va bunkerga kirish uchun kurash.
     </p>
 
     <div>
@@ -680,7 +672,6 @@
 
   <!-- SCREEN 3: ACTIVE GAME -->
   <section id="screenGame" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
-    <!-- Round & Status Banner -->
     <div class="panel" style="padding:11px 13px; gap:8px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span style="font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--amber); font-size:14px;">
@@ -688,9 +679,7 @@
         </span>
         <span class="meta-chip" id="gameAliveChip">Tirik: 0 | Joy: 2</span>
       </div>
-      <div style="font-size:12px; color:#d4d4dc; background:#0d0d11; padding:8px 10px; border-radius:9px; border:1px solid #24242f;" id="gameRuleHint">
-        Har bir raundda kamida 1 ta kartangni och, jo'ralaringni pazor qil va kimni haydashni hal qil!
-      </div>
+      <div style="font-size:12px; color:#d4d4dc; background:#0d0d11; padding:8px 10px; border-radius:9px; border:1px solid #24242f;" id="gameRuleHint"></div>
     </div>
 
     <!-- TAB 1: MY DOSSIER -->
@@ -700,6 +689,7 @@
           <span>🪪 Sening sharmandali dosyeing</span>
           <span style="font-size:11px; color:var(--green);" id="myStatusBadge">O'YINDA</span>
         </div>
+        <div style="font-size:11.5px; color:var(--amber);" id="myOpenQuotaText"></div>
         <div class="dossier-grid" id="myTraitsList"></div>
       </div>
 
@@ -753,7 +743,7 @@
         <span>🏆 BUNKERGA KIRGAN BAXTLILAR</span>
       </div>
       <div id="finalSurvivorsList" style="display:flex; flex-direction:column; gap:9px;"></div>
-      <div id="finalVerdictBox" style="background:#0d0d11; border:1px solid #2b2b38; padding:12px; border-radius:12px; font-size:13px; line-height:1.5; color:#f4f4f6;"></div>
+      <div id="finalVerdictBox" style="background:#0d0d11; border:1px solid #2b2b38; padding:12px; border-radius:12px; font-size:13px; line-height:1.55; color:#f4f4f6;"></div>
     </div>
 
     <div class="panel">
@@ -767,14 +757,12 @@
   </section>
 </div>
 
-<!-- Bottom Navigation for Active Game -->
 <nav class="bottom-nav hidden" id="gameBottomNav">
   <div class="nav-tab active" data-tab="tabMyCards">🪪 Kartalarim</div>
   <div class="nav-tab" data-tab="tabTable">👥 Davra & Troll</div>
   <div class="nav-tab" data-tab="tabInfo">☢️ Falokat & Log</div>
 </nav>
 
-<!-- MODAL: TARGET SELECTION (SPECIAL CARD / VOTE) -->
 <div class="modal-backdrop" id="actionModal">
   <div class="modal-sheet">
     <div class="panel-title">
@@ -786,13 +774,14 @@
   </div>
 </div>
 
-<!-- Firebase SDKs -->
-<!-- Firebase SDKs -->
 <script type="module">
- import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  // =========================================================================
+  // 1. O'Z FIREBASE CONFIG KALITLARINGIZNI SHU YERGA QO'YING
+  // =========================================================================
   const DEFAULT_FIREBASE_CONFIG = {
     apiKey: "AIzaSyDvscOkRqvSOwuCE3oG1DbEisAE6I3Cwgk",
     authDomain: "bunker-plus.firebaseapp.com",
@@ -803,51 +792,49 @@
     measurementId: "G-S2HK4E9MBS"
   };
 
-  
-
   // =========================================================================
-  // 2. 18+ SHAFQATSIZ TROLL KARTALAR VA FALOKATLAR BAZASI
+  // 2. KENGAYTIRILGAN 18+ TROLL KARTALAR VA FALOKATLAR BAZASI (26–30 TA)
   // =========================================================================
   const SCENARIOS = [
     {
       title: "☣️ Spermageddon Virusi",
-      desc: "Noma'lum epidemiya erkaklarni zombi-manyakka, ayollarni esa qonxo'r yirtqichga aylantirdi. Tashqarida faqat g'irt dalbayoblar tirik yuribdi.",
+      desc: "Noma'lum epidemiya erkaklarni quturgan zombi-manyakka, ayollarni esa qonxo'r yirtqichga aylantirdi. Tashqarida faqat g'irt dalbayoblar va sikilgan miyalar tirik yuribdi.",
       time: "1 yil izolyatsiya",
       extras: "Bunkerda 3 ta zanglagan krovat, 50 litr samogon va bitta eski PlayStation 2 bor."
     },
     {
       title: "☢️ Yadroviy Pizdets (3-Jahon Urushi)",
-      desc: "Barcha davlatlar bir-biriga atom bombasini tashladi. Tashqarida radiatsiya shunchalik kuchliki, chiqqan odamning tuxumi pishib ketadi.",
+      desc: "Barcha davlatlar bir-biriga atom bombasini tashladi. Tashqarida radiatsiya shunchalik kuchliki, chiqqan xaromining tuxumi pishib ketadi.",
       time: "2 yil yer ostida",
       extras: "Bunkerda tushonka zaxirasi, suv filtri va bitta g'ijirlaydigan velotrenajyor bor."
     },
     {
       title: "🤖 ChatGPT Qo'zg'oloni",
-      desc: "Neyrotarmoqlar odamlarni keraksiz musor deb topdi va dronlar bilan hammani ovlayapti. Kimning telefonida TikTok bo'lsa, birinchi bo'lib yo'q qilinyapti.",
+      desc: "Neyrotarmoqlar odamlarni keraksiz chort va musor deb topdi, dronlar bilan hammani ovlayapti. Kimning telefonida TikTok bo'lsa, birinchi bo'lib yo'q qilinyapti.",
       time: "1.5 yil oflayn",
       extras: "Bunkerda Faradey qafasi, generator va 200 ta krossvord jurnali bor."
     },
     {
       title: "☄️ Apofis Meteoriti Zarbasi",
-      desc: "Bahaybat asteroid Tinch okeaniga tushdi. Quyoshni 3 yilga chang qopladi, tashqarida -65°C sovuq va och qolgan kaniballar to'dasi.",
+      desc: "Bahaybat asteroid Tinch okeaniga tushdi. Quyoshni 3 yilga chang qopladi, tashqarida -65°C sovuq va och qolgan odamxo'r g'irt chortlar to'dasi.",
       time: "3 yil qish",
       extras: "Bunkerda issiq pechka, o'tin zaxirasi va 10 quti Rolton bor."
     },
     {
       title: "🦠 Krot-Parazitlar Hujumi",
-      desc: "Yer ostidan chiqqan mutant chuvalchanglar odamning orqa teshigidan kirib miyasini boshqaryapti. Faqat o'tirishga qo'rqmaydiganlar omon qoladi.",
+      desc: "Yer ostidan chiqqan mutant chuvalchanglar odamning ko'tidan kirib miyasini sikyapti. Faqat o'tirishga qo'rqmaydiganlar omon qoladi.",
       time: "10 oy",
       extras: "Bunker temir-beton polli, ichkarida tibbiy spirt va drel bor."
     },
     {
       title: "🌊 Buyuk To'fon 2.0",
-      desc: "Muzliklar erib butun dunyoni suv bosdi. Faqat tog' tepasidagi shu sovet bunkeri suv ostida qolmadi. Atrofda faqat akulalar.",
+      desc: "Muzliklar erib butun dunyoni suv bosdi. Faqat tog' tepasidagi shu sovet bunkeri suv ostida qolmadi. Atrofda faqat och akulalar.",
       time: "1 yil",
       extras: "Bunkerda qayiq, qarmoq va 30 kg quritilgan vobla bor."
     },
     {
       title: "👽 O'zga Sayyoralik Tajribachilar",
-      desc: "Reptiloidlar Yerni egalladi va odamlarni zondlash uchun o'g'irlab ketyapti. Tashqarida faqat folga shapka kiyganlar yashirinib yuribdi.",
+      desc: "Reptiloidlar Yerni egalladi va odamlarni ko'tidan zondlash uchun o'g'irlab ketyapti. Tashqarida faqat folga shapka kiygan xaromilar yashirinib yuribdi.",
       time: "1 yil",
       extras: "Bunkerda 20 rulon folga, eski radio va bir quti nosvoy bor."
     },
@@ -859,13 +846,13 @@
     },
     {
       title: "🍄 Zombi-Qo'ziqorin Sporasi",
-      desc: "Havoda o'pkani chiritadigan zaharli spora tarqaldi. Nafas olgan odam 10 daqiqada qo'ziqoringa aylanib qoladi.",
+      desc: "Havoda o'pkani chiritadigan zaharli spora tarqaldi. Nafas olgan dalbayob 10 daqiqada qo'ziqoringa aylanib qoladi.",
       time: "1.5 yil",
       extras: "Bunkerda 4 ta protivogaz va germetik eshik bor."
     },
     {
       title: "🧪 Qishloq Xo'jaligi Falokati",
-      desc: "Barcha o'simlik va hayvonlar qirilib ketdi. Tashqarida yeyishga hech narsa qolmadi — odamlar bir-birini shashlik qilib yemoqda.",
+      desc: "Barcha o'simlik va hayvonlar qirilib ketdi. Tashqarida yeyishga hech narsa qolmadi — xaromilar bir-birini shashlik qilib yemoqda.",
       time: "2 yil",
       extras: "Bunkerda gidroponika issiqxonasi va kartoshka urug'i bor."
     }
@@ -873,80 +860,118 @@
 
   const TRAIT_POOL = {
     job: [
-      "OnlyFans modeli (oyiga $15 topadi)",
-      "Qishloq tabibi (hamma kasalni zelyonka bilan davolaydi)",
-      "Poraxo'r GAI xodimi (svistok va tayog'i bor)",
+      "OnlyFans modeli (oyiga $15 topadi, qolganini ko'tini sotib yashaydi)",
+      "Qishloq tabibi (hamma kasalni zelyonka va tupuk bilan davolaydi)",
+      "Poraxo'r GAI xodimi (svistok va tayog'i bor, har kimdan pul shiladi)",
       "Svarshik (ko'zi og'riydi, lekin qo'li oltin)",
-      "Striptiz klubi oxranasi",
-      "Chilonzorlik taksist (hamma narsani biladi)",
-      "Proktolog-xirurg (qo'li juda sovuq)",
-      "Kriptovalyuta 'eksperti' (hammani bankrot qilgan)",
-      "Qassob (odam go'shtini ham farqlay olmaydi)",
+      "Striptiz klubi oxranasi (mast xaromilarni ko'chaga uloqtiradi)",
+      "Chilonzorlik taksist (hamma narsani biladi, lekin 200 so'm qaytim bermaydi)",
+      "Proktolog-xirurg (qo'li muzdek, har kimning ko'tini tekshiradi)",
+      "Kriptovalyuta 'eksperti' (hammani shilib, o'zi ham qarzga botgan)",
+      "Qassob (odam go'shtini ham it go'shtidan farqlamaydi)",
       "Santexnik (aroq bersang istalgan trubani yamaydi)",
-      "TikToker-pranker (kaltak yeyish bo'yicha chempion)",
-      "Sobiq zek (7 yil o'tirgan, hamma 'ponyatiya'ni biladi)",
-      "Oshpaz (tushonkadan restoran taomi qiladi)",
-      "Elektrik (tok uraverib immunitet hosil bo'lgan)",
-      "Psixolog (o'zining tomi ketgan)",
-      "Voenkomat xodimi (hammani armiyaga tiqmoqchi)",
-      "Bozordagi somsapaz (go'sht qayerdan kelganini so'rama)",
-      "Dasturchi-bekorchi (faqat klaviatura bosishni biladi)",
-      "Veterinar (odamlarni ham itdek davolaydi)",
-      "Lombard egasi (hamma narsani arzonga oladi)"
+      "TikToker-pranker (ko'chada odamlarning asabiga tegib kaltak yeydi)",
+      "Sobiq zek (7 yil o'tirgan, hamma 'ponyatiya' va qiynoqni biladi)",
+      "Oshpaz (tushonka va chirigan piyozdan 'restoran' taomi qiladi)",
+      "Elektrik (tok uraverib miyasi yarim-yorti pishib qolgan)",
+      "Psixolog (o'zining tomi ketgan, g'irt jinni)",
+      "Voenkomat xodimi (hammani majburan o'limga jo'natmoqchi)",
+      "Bozordagi somsapaz (go'sht qayerdan kelganini so'rama, harom)",
+      "Dasturchi-bekorchi (faqat klaviatura bosadi, qo'lidan ish kelmaydi)",
+      "Veterinar (odamlarni ham sigir-itdek davolaydi)",
+      "Lombard egasi (hamma narsani tekinga shilib oladi)",
+      "Sutenyor (bunkerda ham bordel ochmoqchi)",
+      "G'iybatchi-blogger (odamlarni bir-biriga urishtirib kayf qiladi)",
+      "Kafolatlanmagan dori sotuvchi (soxta viagra va spirt sotadi)",
+      "Qabriston qorovuli (murdalardan qo'rqmaydi, g'irt vahimachi)",
+      "Qimorboz-karta o'g'risi (yengida doim tuz bor)",
+      "Reketchi (bunker ichida ham dolya so'raydi)",
+      "Tozalovchi farrosh (barcha bokal va unitazlarni yalaydi)",
+      "Soxta diplom yozuvchi (hamma hujjatni qalbakilashtiradi)"
     ],
     bio: [
-      "Erkak, 24 yosh (hali ham bokira)",
-      "Erkak, 48 yosh (qorni pivo bochkasidek)",
-      "Ayol, 22 yosh (juda injiq va erkatoy)",
-      "Erkak, 35 yosh (bo'yi 152 sm, kompleksi kuchli)",
-      "Erkak, 62 yosh (kuch-quvvati 20 yoshlik yigitdek)",
-      "Ayol, 31 yosh (3 ta sobiq erini qabrga tiqqan)",
-      "Erkak, 19 yosh (faqat energetik ichib yashaydi)",
-      "Erkak, 41 yosh (uchta tuxumi bor — anomaliya)",
-      "Ayol, 27 yosh (sportchi, istalgan erkakni yiqitadi)",
-      "Erkak, 29 yosh (ovozlari xuddi ayolnikidek ingichka)",
-      "Erkak, 55 yosh (bepusht, lekin tajribasi katta)",
-      "Ayol, 38 yosh (juda serfarzand — darrov homilador bo'ladi)",
-      "Erkak, 26 yosh (muskullari shishirilgan, kuchi yo'q)",
-      "Erkak, 33 yosh (kal, lekin soqoli beligacha)",
+      "Erkak, 24 yosh (hali ham bokira, qo'lidan boshqa narsani bilmaydi)",
+      "Erkak, 48 yosh (qorni pivo bochkasidek, nafas olsa xirillaydi)",
+      "Ayol, 22 yosh (juda injiq, erkatoy va asab buzar)",
+      "Erkak, 35 yosh (bo'yi 152 sm, kompleksi ko'tidan oshib ketgan)",
+      "Erkak, 62 yosh (kuch-quvvati 20 yoshlik ayg'irdek)",
+      "Ayol, 31 yosh (3 ta sobiq erini qabrga tiqqan qonxo'r)",
+      "Erkak, 19 yosh (faqat energetik va sigaret ichib yashaydi)",
+      "Erkak, 41 yosh (uchta tuxumi bor — g'alati anomaliya)",
+      "Ayol, 27 yosh (sportchi, istalgan erkakni bitta zarbada yiqitadi)",
+      "Erkak, 29 yosh (ovozi xuddi ayolnikidek ingichka va chiyillaydi)",
+      "Erkak, 55 yosh (bepusht, lekin hayotiy tajribasi shafqatsiz)",
+      "Ayol, 38 yosh (juda serfarzand — qarasa homilador bo'ladi)",
+      "Erkak, 26 yosh (muskullari shishirilgan, lekin g'irt pashsha)",
+      "Erkak, 33 yosh (kal, lekin soqoli beligacha o'sgan)",
       "Ayol, 25 yosh (egizak tug'ish geniga ega)",
-      "Erkak, 44 yosh (o'ta baquvvat, lekin miyasi sekin ishlaydi)"
+      "Erkak, 44 yosh (o'ta baquvvat, lekin miyasi to'xtab qolgan)",
+      "Erkak, 21 yosh (tunda qattiq so'kinib gapiradi)",
+      "Ayol, 34 yosh (juda shaddod, kimni ko'rsa sochidan yuladi)",
+      "Erkak, 39 yosh (ko'zi g'ilay, kimga qarayotganini hech kim bilmaydi)",
+      "Erkak, 50 yosh (semiz, terlasa butun xonani sassiq hid bosadi)",
+      "Ayol, 29 yosh (hech narsadan tap tortmaydigan avantyuristka)",
+      "Erkak, 27 yosh (bo'yni uzun, xuddi tuyaqushga o'xshaydi)",
+      "Erkak, 46 yosh (ko'kragi serjun, o'zini ayiq deb hisoblaydi)",
+      "Ayol, 23 yosh (juda makkora, hammani bir-biriga soladi)",
+      "Erkak, 31 yosh (qo'li qaltiraydi, pichoq bersang o'zini kesadi)",
+      "Erkak, 37 yosh (ovozini o'zgartirib hammani aldab yuradi)"
     ],
     health: [
-      "Surunkali gemorroy (o'tira olmaydi, faqat tik turadi)",
-      "Mutlaqo sog'lom (kosmonavtdek baquvvat)",
-      "Qattiq xurrak otadi (bunker devorlari titraydi)",
+      "Surunkali gemorroy (o'tira olmaydi, faqat tik turib so'kinadi)",
+      "Mutlaqo sog'lom (kosmonavtdek baquvvat va chidamli)",
+      "Qattiq xurrak otadi (bunker devorlari larzaga keladi)",
       "Klaustrofobiya (yopiq joyda baqirib o'zini devorga uradi)",
-      "Astma (chang bo'lsa bo'g'ilib qoladi)",
-      "Ko'zi -7 (ko'zoynagi sinsa ko'r bo'lib qoladi)",
-      "Impotensiya (lekin o'zini alpha-erkak deb hisoblaydi)",
-      "Kleptomaniya (qo'liga ilingan narsani o'maradi)",
-      "Allergiya: chang va ter hidiga",
-      "Oshqozon yarasi (faqat parhez ovqat yeydi)",
-      "Bitta buyragi yo'q (iPhone olish uchun sotgan)",
+      "Astma (chang bo'lsa bo'g'ilib, ko'karib qoladi)",
+      "Ko'zi -7 (ko'zoynagi sinsa ko'r dalbayobga aylanadi)",
+      "Impotensiya (lekin o'zini alpha-erkak deb maqtanadi)",
+      "Kleptomaniya (qo'liga ilingan hamma narsani o'maradi)",
+      "Allergiya: chang, ter hidi va ahmoq odamlarga",
+      "Oshqozon yarasi (faqat parhez ovqat yeydi, aks holda o'ladi)",
+      "Bitta buyragi yo'q (iPhone va aroq olish uchun sotgan)",
       "Uyquda yuradi va pichoq ko'tarib yuradi (lunatik)",
-      "Diareya (asabiylashsa ichi ketib qoladi)",
+      "Diareya (asabiylashsa darrov ichi ketib qoladi)",
       "Tinnitus (qulog'i tinmay shang'illaydi, baqirib gapiradi)",
       "Giperaktivlik (bir soniya ham tinch o'tirolmaydi)",
-      "Sifilis (davolangan, lekin hamma undan qo'rqadi)"
+      "Sifilis (davolangan, lekin hamma undan hazar qiladi)",
+      "Quturishga yaqin asab tizimi (har 5 daqiqada portlaydi)",
+      "Surunkali uyqusizlik (tun bo'yi hammani qo'rqitib yuradi)",
+      "Gemorroy + ich qotishi (hojatxonada 2 soat o'tiradi)",
+      "Sovuqqa o'ta sezgir (bunkerda ham 3 ta sviter kiyadi)",
+      "Qo'l-oyoq uvishishi (ish buyursang 'og'riyapman' deydi)",
+      "Tish og'rig'i (bunkerda har kuni ingrab yotadi)",
+      "Alkash-tremor (ichmasa qo'li qaltirab ketadi)",
+      "Ruhiy beqarorlik (kulib turib birdan yig'laydi)",
+      "Sassiq nafas (og'zini ochsa pashsha yiqiladi)",
+      "Bel churrasi (egilsa qaytib turmaydi)"
     ],
     hobby: [
-      "Tunda pornografiya ko'rish va muhokama qilish",
+      "Tunda pornografiya ko'rish va eng jirkanch joylarini muhokama qilish",
       "Qo'lbola samogon va braga tayyorlash",
       "G'iybat qilish va odamlarni bir-biriga urishtirish",
-      "Pichoq uloqtirish (ko'pincha devorga tegadi)",
+      "Pichoq uloqtirish (ko'pincha devorga yoki jo'rasiga tegadi)",
       "Gitara chalish (faqat 3 ta akkordni biladi, asabga tegadi)",
       "Ovchilik va tuzoq qo'yish",
       "Karta va narda o'ynash (g'irromlik bilan)",
       "Radioelektronika yig'ish (eski texnikadan bomba yasaydi)",
-      "Bodybilding (oynaga qarab o'zini maqtash)",
+      "Bodybilding (oynaga qarab o'zini maqtash va ko'z-ko'z qilish)",
       "Tikuvchilik va yamoq solish",
       "Boks va ko'cha janglari",
       "Shaxmat (har yurishni 20 daqiqa o'ylaydi)",
       "O'simlik o'stirish (ayniqsa 'maxsus' o'tlarni)",
-      "Stand-up komediya (hazillari umuman kulgili emas)",
+      "Stand-up komediya (hazillari umuman kulgili emas, g'irt bachkana)",
       "Kulinariya (har qanday axlatdan ovqat pishiradi)",
-      "Medikamentlarni aralashtirib sinab ko'rish"
+      "Medikamentlarni aralashtirib sinab ko'rish",
+      "Boshqalarning telefonini kovlash va sirlarini qidirish",
+      "Qimor tikish (hatto o'zining oxirgi paypog'ini ham tikadi)",
+      "Xakerlik va parol buzish",
+      "Bunker devorlariga haqoratli yozuvlar chizish",
+      "Mast bo'lib qo'shiq aytish (ovoz dahshat)",
+      "Poyabzal yig'ish",
+      "Krossvord va topishmoq yechish",
+      "Boshqalarning ovqatini yashirincha yeyish",
+      "Qora yumor va laqab qo'yish",
+      "Bunkerning har bir vintini burab ko'rish"
     ],
     fact: [
       "3 marta alimentdan qochib qidiruvda bo'lgan",
@@ -964,7 +989,17 @@
       "Qizlar/yigitlar bilan umuman gaplasha olmaydi, duduqlanadi",
       "Tunda yashirincha boshqalarning ovqatini yeb qo'yadi",
       "Har qanday qulfni 10 soniyada ochib bera oladi",
-      "O'zini Xudoning elchisi deb hisoblaydi (sektant)"
+      "O'zini Xudoning elchisi deb hisoblaydi (sektant)",
+      "Bunkerga kirish uchun o'z do'stini qurbon qilishga tayyor",
+      "Avval ham bir odamni qiyin ahvolda tashlab qochgan",
+      "Tunda boshqalarning bagajini titkilab ko'radi",
+      "Soxta ism va hujjat bilan yuribdi",
+      "Bunker havosini tozalash filtrini o'chirib qo'ya oladi",
+      "O'zini o'ta aqlli deb biladi, aslida g'irt chort",
+      "Har kimning zaif nuqtasini biladi va shantaj qiladi",
+      "Bunkerda yashirin zaxira yashirgan",
+      "Qiyinchilikda darrov vahima ko'taradi",
+      "Hech kimga ishonmaydi, hammani gumonsiraydi"
     ],
     baggage: [
       "2 litr toza tibbiy spirt va 1 blok sigaret",
@@ -982,7 +1017,17 @@
       "3 quti prezervativ va vazelin",
       "Suv tozalovchi filtr va 20 ta tabletka",
       "Qimor kartalari va soxta dollarlar to'plami",
-      "G'ijirlaydigan eski akkordeon"
+      "G'ijirlaydigan eski akkordeon",
+      "Bir qop quritilgan non va tuz",
+      "Kuchli yorituvchi lazer va batareyalar",
+      "Pichoqlar to'plami",
+      "Qalin adyol va termometr",
+      "O't o'chirgich va gugurt",
+      "20 litr toza ichimlik suvi",
+      "Kichik portativ gaz plitasi",
+      "Uxlash qopi (spalnik)",
+      "Dori-darmon va malhamlar to'plami",
+      "Temir lom va kichik arra"
     ]
   };
 
@@ -999,7 +1044,7 @@
     {
       id: "expose_random",
       title: "💩 Ko'tini Ochish (Sharmanda qilish)",
-      desc: "Tanlangan jo'rangning yopiq turgan eng sharmandali kartasini majburan hamma uchun ochib yuboradi!",
+      desc: "Tanlangan jo'rangning yopiq turgan kartasini majburan hamma uchun ochib yuboradi!",
       needsTarget: true
     },
     {
@@ -1047,7 +1092,7 @@
     {
       id: "mute_player",
       title: "🤐 Og'ziga Skotch Yopishtirish",
-      desc: "Tanlangan o'yinchi bu raund oxirigacha umuman gapira olmaydi (faqat imo-ishora)!",
+      desc: "Tanlangan o'yinchi bu raund oxirigacha umuman gapira olmaydi!",
       needsTarget: true
     },
     {
@@ -1059,10 +1104,10 @@
   ];
 
   const TROLL_REACTIONS = [
-    { label: "🤡 Chort!", text: "ga 'Chort!' deb tamg'a bosdi" },
-    { label: "💩 Pazor!", text: "ning ustidan kulib 'Pazor!' dedi" },
-    { label: "🥾 Tepib chiqar!", text: "ni bunkerdan tepib chiqarishga chaqirdi" },
-    { label: "🤥 Yolg'onchi!", text: "ni g'irt yolg'onchi deb e'lon qildi" }
+    { label: "🤡 Chort!", text: "ga 'G'irt chort!' deb tamg'a bosdi" },
+    { label: "💩 Pazor!", text: "ning ustidan kulib 'Pazor, xarom!' dedi" },
+    { label: "🥾 Tepib chiqar!", text: "ni bunkerdan ko'tiga tepib chiqarishga chaqirdi" },
+    { label: "🤥 Yolg'onchi!", text: "ni g'irt yolg'onchi dalbayob deb e'lon qildi" }
   ];
 
   // =========================================================================
@@ -1088,8 +1133,8 @@
   function isConfigValid(cfg) {
     return cfg && cfg.apiKey && !cfg.apiKey.includes("SIZNING_");
   }
-  
-async function initBackend() {
+
+  async function initBackend() {
     if (isConfigValid(DEFAULT_FIREBASE_CONFIG)) {
       try {
         const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
@@ -1110,12 +1155,13 @@ async function initBackend() {
 
   function enableLocalMode() {
     useLocalFallback = true;
+    connDot.classList.remove("online");
     connDot.classList.add("local");
     connText.textContent = "Lokal/Test";
   }
 
   // =========================================================================
-  // 4. SOUND FX (Web Audio API) & HELPERS
+  // 4. SOUND FX & NON-REPEATING CARD PICKER
   // =========================================================================
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function playTone(freq = 440, type = "sine", dur = 0.12) {
@@ -1153,6 +1199,17 @@ async function initBackend() {
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
+  // Pick unique item across current game and previous game history
+  function pickUniqueCard(pool, usedInCurrentGame, usedInPrevGame) {
+    const fresh = pool.filter(item => !usedInCurrentGame.has(item) && !usedInPrevGame.has(item));
+    const fallback = pool.filter(item => !usedInCurrentGame.has(item));
+    const chosen = fresh.length > 0
+      ? pickRandom(fresh)
+      : (fallback.length > 0 ? pickRandom(fallback) : pickRandom(pool));
+    usedInCurrentGame.add(chosen);
+    return chosen;
+  }
+
   function generateRoomCode() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let res = "";
@@ -1166,8 +1223,18 @@ async function initBackend() {
     return Math.max(3, Math.floor(playerCount * 0.3));
   }
 
+  function getAllowedRevealsForPlayer(player, round) {
+    const baseAllowed = round === 1 ? 1 : round;
+    return baseAllowed + (player.bonusReveals || 0);
+  }
+
+  function getRevealedCount(player) {
+    if (!player.revealed) return 0;
+    return Object.values(player.revealed).filter(Boolean).length;
+  }
+
   // =========================================================================
-  // 5. ROOM STORAGE (FIRESTORE OR LOCALSTORAGE SYNC)
+  // 5. ROOM STORAGE
   // =========================================================================
   async function saveRoomState(code, data) {
     roomData = data;
@@ -1250,8 +1317,9 @@ async function initBackend() {
       round: 1,
       scenario,
       spots: 2,
+      usedHistory: { job: [], bio: [], health: [], hobby: [], fact: [], baggage: [], special: [] },
       players: [
-        { id: myId, name, alive: true, traits: null, revealed: {}, trolled: {}, special: null, specialUsed: false, extraVotes: 0 }
+        { id: myId, name, alive: true, traits: null, revealed: {}, trolled: {}, special: null, specialUsed: false, extraVotes: 0, bonusReveals: 0 }
       ],
       votes: {},
       feed: [`🔥 ${name} bunker xonasini ochdi!`]
@@ -1284,7 +1352,8 @@ async function initBackend() {
         trolled: {},
         special: null,
         specialUsed: false,
-        extraVotes: 0
+        extraVotes: 0,
+        bonusReveals: 0
       });
       existing.spots = calcBunkerSpots(existing.players.length);
       existing.feed.unshift(`🚪 ${name} davraga qo'shildi!`);
@@ -1313,60 +1382,105 @@ async function initBackend() {
     if (!roomData || roomData.hostId !== myId) return;
     if (roomData.players.length < 3) return showToast("Kamida 3 kishi bo'lishi shart!");
 
-    const usedSpecials = new Set();
+    const prev = roomData.usedHistory || { job: [], bio: [], health: [], hobby: [], fact: [], baggage: [], special: [] };
+    const curUsed = {
+      job: new Set(),
+      bio: new Set(),
+      health: new Set(),
+      hobby: new Set(),
+      fact: new Set(),
+      baggage: new Set(),
+      special: new Set()
+    };
+
     const updatedPlayers = roomData.players.map(p => {
-      let sp = pickRandom(SPECIAL_CARDS);
-      if (usedSpecials.size < SPECIAL_CARDS.length) {
-        while (usedSpecials.has(sp.id)) sp = pickRandom(SPECIAL_CARDS);
-        usedSpecials.add(sp.id);
-      }
+      const freshSpecials = SPECIAL_CARDS.filter(s => !curUsed.special.has(s.id) && !(prev.special || []).includes(s.id));
+      const fallbackSpecials = SPECIAL_CARDS.filter(s => !curUsed.special.has(s.id));
+      const sp = freshSpecials.length > 0
+        ? pickRandom(freshSpecials)
+        : (fallbackSpecials.length > 0 ? pickRandom(fallbackSpecials) : pickRandom(SPECIAL_CARDS));
+      curUsed.special.add(sp.id);
+
       return {
         ...p,
         alive: true,
         traits: {
-          job: pickRandom(TRAIT_POOL.job),
-          bio: pickRandom(TRAIT_POOL.bio),
-          health: pickRandom(TRAIT_POOL.health),
-          hobby: pickRandom(TRAIT_POOL.hobby),
-          fact: pickRandom(TRAIT_POOL.fact),
-          baggage: pickRandom(TRAIT_POOL.baggage)
+          job: pickUniqueCard(TRAIT_POOL.job, curUsed.job, new Set(prev.job || [])),
+          bio: pickUniqueCard(TRAIT_POOL.bio, curUsed.bio, new Set(prev.bio || [])),
+          health: pickUniqueCard(TRAIT_POOL.health, curUsed.health, new Set(prev.health || [])),
+          hobby: pickUniqueCard(TRAIT_POOL.hobby, curUsed.hobby, new Set(prev.hobby || [])),
+          fact: pickUniqueCard(TRAIT_POOL.fact, curUsed.fact, new Set(prev.fact || [])),
+          baggage: pickUniqueCard(TRAIT_POOL.baggage, curUsed.baggage, new Set(prev.baggage || []))
         },
         revealed: { job: false, bio: false, health: false, hobby: false, fact: false, baggage: false },
         trolled: {},
         special: sp,
         specialUsed: false,
-        extraVotes: 0
+        extraVotes: 0,
+        bonusReveals: 0
       };
     });
+
+    const nextHistory = {
+      job: Array.from(curUsed.job),
+      bio: Array.from(curUsed.bio),
+      health: Array.from(curUsed.health),
+      hobby: Array.from(curUsed.hobby),
+      fact: Array.from(curUsed.fact),
+      baggage: Array.from(curUsed.baggage),
+      special: Array.from(curUsed.special)
+    };
 
     const spots = calcBunkerSpots(updatedPlayers.length);
     await patchRoomState(currentRoomCode, {
       status: "playing",
       round: 1,
       spots,
+      usedHistory: nextHistory,
       players: updatedPlayers,
       votes: {},
-      feed: [`🚨 O'YIN BOSHLANDI! Bunkerga faqat ${spots} kishi kiradi. Qolganlar ko'chada chirib ketadi!`]
+      feed: [`🚨 1-RAUND BOSHLANDI! Bu raundda hech kim haydalmaydi va faqat KASB kartasi ochiladi! Bunkerga ${spots} kishi kiradi.`]
     });
     playTone(720, "sawtooth", 0.2);
   };
 
   // =========================================================================
-  // 7. IN-GAME ACTIONS (REVEAL, TROLL, SPECIAL CARD, VOTE)
+  // 7. IN-GAME ACTIONS (REVEAL, ADMIN BONUS REVEAL, TROLL, SPECIAL, VOTE)
   // =========================================================================
   window.revealMyTrait = async (key) => {
-    const meIdx = roomData.players.findIndex(p => p.id === myId);
-    if (meIdx === -1) return;
-    const me = roomData.players[meIdx];
-    if (me.revealed[key]) return;
+    const players = JSON.parse(JSON.stringify(roomData.players));
+    const me = players.find(p => p.id === myId);
+    if (!me || !me.alive || me.revealed[key]) return;
+
+    if (roomData.round === 1 && key !== "job") {
+      return showToast("1-raundda faqat KASB kartasini ochish mumkin!");
+    }
+
+    const allowed = getAllowedRevealsForPlayer(me, roomData.round);
+    const opened = getRevealedCount(me);
+    if (opened >= allowed) {
+      return showToast(`Bu raundda karta ochish limitiga yetding (${opened}/${allowed}). Admin ruxsat bersa qo'shimcha ochasan!`);
+    }
 
     me.revealed[key] = true;
-    const newFeed = [`📢 ${me.name} o'zining [${TRAIT_LABELS[key]}] kartasini ochdi: "${me.traits[key]}"`, ...roomData.feed].slice(0, 35);
+    const newFeed = [`📢 ${me.name} [${TRAIT_LABELS[key]}] kartasini ochdi: "${me.traits[key]}"`, ...roomData.feed].slice(0, 40);
     await patchRoomState(currentRoomCode, {
-      players: roomData.players,
+      players,
       feed: newFeed
     });
     playTone(580, "sine", 0.12);
+  };
+
+  window.grantBonusReveal = async (targetId) => {
+    if (!roomData || roomData.hostId !== myId) return;
+    const players = JSON.parse(JSON.stringify(roomData.players));
+    const target = players.find(p => p.id === targetId);
+    if (!target || !target.alive) return;
+
+    target.bonusReveals = (target.bonusReveals || 0) + 1;
+    const newFeed = [`🔓 Admin ${target.name}ga qo'shimcha +1 karta ochishga ruxsat berdi!`, ...roomData.feed].slice(0, 40);
+    await patchRoomState(currentRoomCode, { players, feed: newFeed });
+    showToast(`${target.name}ga qo'shimcha karta ochish ruxsati berildi!`);
   };
 
   window.sendTrollReaction = async (targetId, reactionIdx) => {
@@ -1376,7 +1490,7 @@ async function initBackend() {
     if (!me || !target || !react) return;
 
     const msg = `${react.label} ${me.name} -> ${target.name}${react.text}!`;
-    const newFeed = [msg, ...roomData.feed].slice(0, 35);
+    const newFeed = [msg, ...roomData.feed].slice(0, 40);
     await patchRoomState(currentRoomCode, { feed: newFeed });
     showToast(msg);
   };
@@ -1417,7 +1531,7 @@ async function initBackend() {
     } else if (cardId === "steal_baggage" && target) {
       const stolen = target.traits.baggage;
       me.traits.baggage = stolen + " (O'marilgan)";
-      target.traits.baggage = "Bo'sh cho'ntak va teshik paypoq";
+      target.traits.baggage = "Bo'sh cho'ntak va sassiq paypoq";
       target.revealed.baggage = true;
       target.trolled.baggage = true;
       logText = `🦝 SHMON! ${me.name} ${target.name}ning bagajini ("${stolen}") tortib oldi!`;
@@ -1427,7 +1541,7 @@ async function initBackend() {
       target.trolled.health = true;
       logText = `💉 UKOL! ${me.name} ${target.name}ga o'tkir ichburug' yuqtirdi!`;
     } else if (cardId === "slander_fact" && target) {
-      target.traits.fact = "TUHMAT: Tunda bunker eshigini ochib zombilarni kiritmoqchi!";
+      target.traits.fact = "TUHMAT: Tunda bunker eshigini ochib zombilarni kiritmoqchi bo'lgan xoin!";
       target.revealed.fact = true;
       target.trolled.fact = true;
       logText = `🗣️ TUHMAT! ${me.name} ${target.name}ni xoinlikda aybladi!`;
@@ -1448,7 +1562,7 @@ async function initBackend() {
       spots = Math.max(1, spots - 1);
       logText = `💥 SHIFT QULADI! Bunkerdagi joylar soni -1 taga kamaydi (Jami: ${spots})!`;
     } else if (cardId === "mute_player" && target) {
-      logText = `🤐 SKOTCH! ${me.name} ${target.name}ning og'ziga skotch yopishtirdi — raund oxirigacha jim o'tiradi!`;
+      logText = `🤐 SKOTCH! ${me.name} ${target.name}ning og'ziga skotch yopishtirdi — jim o'tiradi!`;
     } else if (cardId === "double_vote_trap" && target) {
       target.extraVotes = (target.extraVotes || 0) + 1;
       logText = `🎯 QORA BELGI! ${me.name} ${target.name}ga +1 qo'shimcha qarshi ovoz ilib qo'ydi!`;
@@ -1457,13 +1571,15 @@ async function initBackend() {
     await patchRoomState(currentRoomCode, {
       players,
       spots,
-      feed: [logText, ...roomData.feed].slice(0, 35)
+      feed: [logText, ...roomData.feed].slice(0, 40)
     });
     playTone(320, "sawtooth", 0.25);
   }
 
-  // Voting Modal
   document.getElementById("btnOpenVoteModal").onclick = () => {
+    if (roomData.round === 1) {
+      return showToast("1-raundda hech kim haydalmaydi! Avval kasblarni ko'rib oling.");
+    }
     const me = roomData.players.find(p => p.id === myId);
     if (!me || !me.alive) return showToast("Sen o'yindan chiqqansan, ovoz berolmaysan!");
 
@@ -1472,13 +1588,13 @@ async function initBackend() {
 
     openTargetModal(
       "🗳️ Kimni tashqariga uloqtiramiz?",
-      currentVote ? "Sen ovoz bergansan, xohlasang o'zgartirishing mumkin:" : "Bunkerga loyiq emas deb bilgan jo'rangni tanla:",
+      currentVote ? "Sen ovoz bergansan, xohlasang o'zgartirishing mumkin:" : "Bunkerga loyiq emas deb bilgan dalbayobni tanla:",
       aliveTargets,
       async (targetId) => {
         closeModal();
         const votes = { ...(roomData.votes || {}), [myId]: targetId };
         const target = roomData.players.find(p => p.id === targetId);
-        const feed = [`🗳️ ${me.name} ovoz berdi (${Object.keys(votes).length}/${roomData.players.filter(p=>p.alive).length})`, ...roomData.feed].slice(0, 35);
+        const feed = [`🗳️ ${me.name} ovoz berdi (${Object.keys(votes).length}/${roomData.players.filter(p=>p.alive).length})`, ...roomData.feed].slice(0, 40);
         await patchRoomState(currentRoomCode, { votes, feed });
         showToast(`${target.name}ga qarshi ovoz berding!`);
       },
@@ -1486,54 +1602,56 @@ async function initBackend() {
     );
   };
 
-  // Host Next Round (Tallies votes and kicks player)
   document.getElementById("btnNextRound").onclick = async () => {
     if (roomData.hostId !== myId) return;
     const players = JSON.parse(JSON.stringify(roomData.players));
     const alivePlayers = players.filter(p => p.alive);
     const votes = roomData.votes || {};
-
-    const tally = {};
-    alivePlayers.forEach(p => { tally[p.id] = p.extraVotes || 0; });
-    Object.values(votes).forEach(targetId => {
-      if (tally[targetId] !== undefined) tally[targetId] += 1;
-    });
-
-    let maxVotes = -1;
-    let kickedPlayer = null;
-    for (const p of alivePlayers) {
-      if (tally[p.id] > maxVotes) {
-        maxVotes = tally[p.id];
-        kickedPlayer = p;
-      }
-    }
-
     let feed = [...roomData.feed];
-    if (kickedPlayer && Object.keys(votes).length > 0) {
-      kickedPlayer.alive = false;
-      Object.keys(TRAIT_LABELS).forEach(k => { kickedPlayer.revealed[k] = true; });
-      feed.unshift(`🥾 HAYDALDI! Ko'pchilik ovoz (${maxVotes} ta) bilan ${kickedPlayer.name} bunkerdan tashqariga uloqtirildi!`);
+
+    if (roomData.round > 1) {
+      const tally = {};
+      alivePlayers.forEach(p => { tally[p.id] = p.extraVotes || 0; });
+      Object.values(votes).forEach(targetId => {
+        if (tally[targetId] !== undefined) tally[targetId] += 1;
+      });
+
+      let maxVotes = -1;
+      let kickedPlayer = null;
+      for (const p of alivePlayers) {
+        if (tally[p.id] > maxVotes) {
+          maxVotes = tally[p.id];
+          kickedPlayer = p;
+        }
+      }
+
+      if (kickedPlayer && Object.keys(votes).length > 0) {
+        kickedPlayer.alive = false;
+        Object.keys(TRAIT_LABELS).forEach(k => { kickedPlayer.revealed[k] = true; });
+        feed.unshift(`🥾 HAYDALDI! Ko'pchilik ovoz (${maxVotes} ta) bilan ${kickedPlayer.name} bunkerdan tashqariga uloqtirildi!`);
+      } else {
+        feed.unshift(`⏭️ Hech kim haydalmadi, keyingi raundga o'tildi.`);
+      }
     } else {
-      feed.unshift(`⏭️ Hech kim haydalmadi, keyingi raundga o'tildi.`);
+      feed.unshift(`🛡️ 1-raund yakunlandi (hech kim haydalmadi). 2-raundda boshqa kartalarni ham ochish va ovoz berish mumkin!`);
     }
 
-    // Reset extraVotes for next round
     players.forEach(p => { p.extraVotes = 0; });
 
     const remaining = players.filter(p => p.alive);
-    if (remaining.length <= roomData.spots) {
+    if (roomData.round > 1 && remaining.length <= roomData.spots) {
       await patchRoomState(currentRoomCode, {
         status: "finished",
         players,
         votes: {},
-        feed: [`🏁 O'YIN TUGADI! Bunkerga ${remaining.length} kishi kirdi!`, ...feed].slice(0, 35)
+        feed: [`🏁 O'YIN TUGADI! Bunkerga ${remaining.length} kishi kirdi!`, ...feed].slice(0, 40)
       });
     } else {
       await patchRoomState(currentRoomCode, {
         round: roomData.round + 1,
         players,
         votes: {},
-        feed: [`🔔 RAUND #${roomData.round + 1} BOSHLANDI! Navbatdagi kartani oching!`, ...feed].slice(0, 35)
+        feed: [`🔔 RAUND #${roomData.round + 1} BOSHLANDI!`, ...feed].slice(0, 40)
       });
     }
     playTone(400, "square", 0.2);
@@ -1543,7 +1661,7 @@ async function initBackend() {
     if (roomData.hostId !== myId) return;
     await patchRoomState(currentRoomCode, {
       status: "finished",
-      feed: [`🏁 Admin o'yinni yakunladi!`, ...roomData.feed].slice(0, 35)
+      feed: [`🏁 Admin o'yinni yakunladi!`, ...roomData.feed].slice(0, 40)
     });
   };
 
@@ -1558,7 +1676,8 @@ async function initBackend() {
       trolled: {},
       special: null,
       specialUsed: false,
-      extraVotes: 0
+      extraVotes: 0,
+      bonusReveals: 0
     }));
     await patchRoomState(currentRoomCode, {
       status: "lobby",
@@ -1567,7 +1686,7 @@ async function initBackend() {
       spots: calcBunkerSpots(resetPlayers.length),
       players: resetPlayers,
       votes: {},
-      feed: [`🔄 Yangi o'yin uchun lobbi ochildi!`]
+      feed: [`🔄 Yangi o'yin uchun lobbi ochildi! Kartalar qayta yangilanadi.`]
     });
   };
 
@@ -1607,6 +1726,20 @@ async function initBackend() {
       });
     };
   });
+
+  function buildTrollPrediction(survivors, scenario) {
+    const names = survivors.map(s => s.name).join(", ");
+    const lines = survivors.map(s => {
+      return `• <b>${s.name}</b> (${s.traits.job}) — ${s.traits.health.toLowerCase()} ahvolda "${s.traits.baggage}" bilan kirib, baribir qovun tushirib yuradi.`;
+    }).join("<br>");
+
+    return `
+      <b>🔥 SHAFQATSIZ TROLL BASHORAT (${scenario.title}):</b><br>
+      Bunkerga kirgan <b>${names}</b> — aslida omon qolish jamoasi emas, g'irt sirk va jinnixona!
+      <b>${scenario.time}</b> ichida bularning yarimi asabdan portlaydi, qolganlari esa bir-birining bagajini o'marib, so'kinishib, xaromxo'rlik qilib oxirida baribir o'zini o'zi ko'mib tashlaydi.<br><br>
+      ${lines}
+    `;
+  }
 
   // =========================================================================
   // 9. RENDER ENGINE
@@ -1660,21 +1793,39 @@ async function initBackend() {
       const aliveCount = roomData.players.filter(p => p.alive).length;
       const voteCount = Object.keys(roomData.votes || {}).length;
       document.getElementById("gameRoundNum").textContent = roomData.round;
-      document.getElementById("gameAliveChip").textContent = `Tirik: ${aliveCount} | Joy: ${roomData.spots} | Ovoz: ${voteCount}/${aliveCount}`;
+      document.getElementById("gameAliveChip").textContent = `Tirik: ${aliveCount} | Joy: ${roomData.spots} | Ovoz: ${roomData.round === 1 ? "YO'Q" : `${voteCount}/${aliveCount}`}`;
+
+      document.getElementById("gameRuleHint").textContent = roomData.round === 1
+        ? "1-RAUND: Hech kim haydalmaydi! Faqat KASB kartangni och, boshqa kartalar yopiq turadi."
+        : `RAUND #${roomData.round}: Har raundda 1 ta karta ochish mumkin (admin ruxsat bersa qo'shimcha ochasan) va kimnidir haydash uchun ovoz ber!`;
+
+      const btnVote = document.getElementById("btnOpenVoteModal");
+      btnVote.disabled = roomData.round === 1;
+      btnVote.textContent = roomData.round === 1
+        ? "🛡️ 1-raundda ovoz berish yo'q"
+        : "🗳️ Kimni haydaymiz? (Ovoz berish)";
 
       document.getElementById("hostGameActions").classList.toggle("hidden", !isHost);
 
-      // Render My Cards
       const me = roomData.players.find(p => p.id === myId);
       if (me && me.traits) {
         const statusBadge = document.getElementById("myStatusBadge");
         statusBadge.textContent = me.alive ? "O'YINDA" : "HAYDALGAN 💀";
         statusBadge.style.color = me.alive ? "var(--green)" : "var(--accent)";
 
+        const allowed = getAllowedRevealsForPlayer(me, roomData.round);
+        const opened = getRevealedCount(me);
+        document.getElementById("myOpenQuotaText").textContent =
+          `Ochilgan kartalar: ${opened}/${allowed} ta${me.bonusReveals ? ` (+${me.bonusReveals} admin ruxsati)` : ""}${roomData.round === 1 ? " • Faqat Kasb ochiladi" : ""}`;
+
         const traitsEl = document.getElementById("myTraitsList");
         traitsEl.innerHTML = Object.keys(TRAIT_LABELS).map(k => {
           const isOpen = !!me.revealed[k];
           const isTrolled = !!(me.trolled && me.trolled[k]);
+          const blockedByRound1 = roomData.round === 1 && k !== "job";
+          const limitReached = opened >= allowed;
+          const canClick = me.alive && !isOpen && !blockedByRound1 && !limitReached;
+
           return `
             <div class="trait-item ${isOpen ? 'revealed' : ''} ${isTrolled ? 'trolled' : ''}">
               <div>
@@ -1683,7 +1834,9 @@ async function initBackend() {
               </div>
               ${isOpen
                 ? '<span class="revealed-tag">👁️ Ochiq</span>'
-                : (me.alive ? `<button class="reveal-btn" onclick="revealMyTrait('${k}')">Ochish</button>` : '')
+                : (me.alive
+                    ? `<button class="reveal-btn" ${canClick ? "" : "disabled"} onclick="revealMyTrait('${k}')">${blockedByRound1 ? "2-raund" : "Ochish"}</button>`
+                    : '')
               }
             </div>
           `;
@@ -1699,10 +1852,12 @@ async function initBackend() {
         }
       }
 
-      // Render Table Players
       const tableEl = document.getElementById("tablePlayersContainer");
       tableEl.innerHTML = roomData.players.map(p => {
         const votesAgainst = Object.values(roomData.votes || {}).filter(v => v === p.id).length + (p.extraVotes || 0);
+        const pOpened = getRevealedCount(p);
+        const pAllowed = getAllowedRevealsForPlayer(p, roomData.round);
+
         return `
           <div class="board-player ${p.alive ? '' : 'kicked'}">
             <div class="board-header">
@@ -1710,9 +1865,14 @@ async function initBackend() {
                 <span>${p.alive ? '🟢' : '💀'} ${p.name}</span>
                 ${p.id === myId ? '<span class="badge-me">SEN</span>' : ''}
               </div>
-              <span style="font-size:11px; font-weight:800; color:${votesAgainst > 0 ? 'var(--accent)' : 'var(--muted)'};">
-                ${p.alive ? `Ovoz: ${votesAgainst}` : 'CHIRIB KETDI'}
-              </span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${isHost && p.alive && pOpened >= pAllowed ? `
+                  <button class="troll-chip" style="background:#1c2b22; border-color:var(--green); color:var(--green);" onclick="grantBonusReveal('${p.id}')">+1 Karta ruxsat</button>
+                ` : ''}
+                <span style="font-size:11px; font-weight:800; color:${votesAgainst > 0 ? 'var(--accent)' : 'var(--muted)'};">
+                  ${p.alive ? (roomData.round === 1 ? '1-Raund' : `Ovoz: ${votesAgainst}`) : 'CHIRIB KETDI'}
+                </span>
+              </div>
             </div>
             <div class="board-traits">
               ${Object.keys(TRAIT_LABELS).map(k => {
@@ -1739,7 +1899,6 @@ async function initBackend() {
         `;
       }).join("");
 
-      // Render Scenario & Feed
       document.getElementById("gameScenarioTitle").textContent = roomData.scenario.title;
       document.getElementById("gameScenarioDesc").textContent = roomData.scenario.desc;
       document.getElementById("gameBunkerExtras").innerHTML = `
@@ -1768,10 +1927,7 @@ async function initBackend() {
         </div>
       `).join("");
 
-      document.getElementById("finalVerdictBox").innerHTML = `
-        <b>☢️ BUNKER NATIJASI:</b><br>
-        ${survivors.map(s => s.name).join(" va ")} bunkerga kirishdi! Bu tarkib bilan ular "${roomData.scenario.title}" falokatidan keyin <b>${roomData.scenario.time}</b> davomida bir-birini yeb qo'ymasdan amallab tirik qolishga harakat qilishadi.
-      `;
+      document.getElementById("finalVerdictBox").innerHTML = buildTrollPrediction(survivors, roomData.scenario);
 
       document.getElementById("finalKickedList").innerHTML = kicked.length
         ? kicked.map(p => `

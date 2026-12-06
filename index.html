@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BUNKER 18+ // SHAFQATSIZ TROLL EDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080a;
+    --surface: #121216;
+    --card: #19191f;
+    --card-border: #2c2c38;
+    --accent: #ff2a55;
+    --accent-glow: rgba(255, 42, 85, 0.35);
+    --amber: #ffaa00;
+    --green: #00e676;
+    --purple: #a855f7;
+    --cyan: #00e5ff;
+    --text: #f4f4f6;
+    --muted: #8e8e9e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(255, 42, 85, 0.14), transparent 55%),
+      linear-gradient(to bottom, #08080a, #0e0e13);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    padding-bottom: 84px;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(18, 18, 22, 0.92);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .status-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: #1d1d24;
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+  .dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.local { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+  .icon-btn {
+    background: #1d1d24;
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+
+  /* Cards & Panels */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  input {
+    width: 100%;
+    background: #0d0d11;
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 12px 13px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+
+  .btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; pointer-events: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff2a55, #d4143c);
+    color: #fff;
+    box-shadow: 0 4px 18px var(--accent-glow);
+  }
+  .btn-amber {
+    background: linear-gradient(135deg, #ffaa00, #e07b00);
+    color: #09090b;
+  }
+  .btn-secondary {
+    background: #202029;
+    color: var(--text);
+    border: 1px solid var(--card-border);
+  }
+  .btn-purple {
+    background: linear-gradient(135deg, #a855f7, #7e22ce);
+    color: #fff;
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 9px;
+    width: auto;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .divider span { padding: 0 10px; }
+
+  /* Room Code Banner */
+  .room-banner {
+    background: linear-gradient(135deg, #1b1522, #14141b);
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .room-code-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent);
+  }
+
+  /* Scenario Box */
+  .scenario-card {
+    background: linear-gradient(145deg, #1b1418, #131318);
+    border: 1px solid rgba(255, 42, 85, 0.35);
+    border-radius: 14px;
+    padding: 13px;
+  }
+  .scenario-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .scenario-name {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff5c7c;
+  }
+  .scenario-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #d4d4dc;
+  }
+  .bunker-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 8px;
+    border-radius: 7px;
+    color: var(--amber);
+  }
+
+  /* Player List in Lobby */
+  .player-chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1a1a22;
+    border: 1px solid var(--card-border);
+    padding: 9px 12px;
+    border-radius: 11px;
+  }
+  .player-row.me { border-color: var(--green); }
+  .p-name {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .badge-host {
+    font-size: 10px;
+    background: var(--amber);
+    color: #000;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 800;
+  }
+  .badge-me {
+    font-size: 10px;
+    background: var(--green);
+    color: #000;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 800;
+  }
+
+  /* My Secret Dossier */
+  .dossier-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .trait-item {
+    background: #17171e;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .trait-item.revealed {
+    border-color: rgba(0, 230, 118, 0.45);
+    background: rgba(0, 230, 118, 0.05);
+  }
+  .trait-item.trolled {
+    border-color: rgba(255, 42, 85, 0.65);
+    background: rgba(255, 42, 85, 0.09);
+  }
+  .trait-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .trait-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .reveal-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .revealed-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--green);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Special Action Card */
+  .special-box {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(255, 42, 85, 0.12));
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 13px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .special-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #d8b4fe;
+  }
+  .special-desc {
+    font-size: 12.5px;
+    color: #e9d5ff;
+    line-height: 1.4;
+  }
+
+  /* Table Players Board */
+  .board-player {
+    background: #16161d;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .board-player.kicked {
+    opacity: 0.52;
+    border-color: #3f1820;
+    background: #120c0e;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .board-traits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mini-trait {
+    background: #0f0f14;
+    border: 1px solid #24242f;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .mini-trait.open {
+    border-color: rgba(255, 170, 0, 0.35);
+  }
+  .mini-trait.trolled-trait {
+    border-color: rgba(255, 42, 85, 0.7);
+    background: rgba(255, 42, 85, 0.1);
+  }
+  .mini-k {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .mini-v {
+    font-weight: 600;
+    margin-top: 2px;
+    color: #f4f4f6;
+    word-break: break-word;
+  }
+  .mini-v.hidden-v {
+    color: #525263;
+    font-style: italic;
+  }
+
+  /* Troll Reactions & Log */
+  .troll-bar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .troll-chip {
+    background: #221922;
+    border: 1px solid rgba(255, 42, 85, 0.35);
+    color: #ff9eb2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .troll-chip:active {
+    transform: scale(0.93);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .feed-box {
+    background: #0d0d11;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    max-height: 155px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .feed-item {
+    border-left: 2px solid var(--accent);
+    padding-left: 8px;
+    color: #d4d4dc;
+    line-height: 1.35;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(14, 14, 18, 0.96);
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    padding: 8px 10px;
+    gap: 8px;
+    z-index: 45;
+    backdrop-filter: blur(12px);
+  }
+  .nav-tab {
+    flex: 1;
+    background: #1a1a22;
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+    padding: 9px 6px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .nav-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: #15151b;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px;
+    max-height: 85dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff2a55;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 80;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+    display: none;
+    text-align: center;
+    max-width: 92%;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">18+ TROLL</span>
+      <span class="brand-title">BUNKER</span>
+    </div>
+    <div class="top-actions">
+      <div class="status-pill" id="connPill">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">Ulanmoqda</span>
+      </div>
+      <button class="icon-btn" id="soundToggle" title="Ovoz">🔊</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: HOME -->
+  <section id="screenHome" class="panel">
+    <div class="panel-title">
+      <span>☢️ Jo'ralar Bunkeri (Shafqatsiz Rejim)</span>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); line-height:1.45;">
+      Hech kimni ayab o'tirish yo'q! O'z telefoningdan kir, jo'ralaringni maksimal darajada troll qil, pazorini chiqar va bunkerga kirish uchun kurash.
+    </p>
+
+    <div>
+      <label>Sening laqabing / isming</label>
+      <input type="text" id="playerNameInput" maxlength="16" placeholder="Masalan: Anvar Chort / Jasur">
+    </div>
+
+    <button class="btn btn-primary" id="btnCreateRoom">🔥 Yangi xona ochish</button>
+
+    <div class="divider"><span>YOKI XONAGA KIRISH</span></div>
+
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="joinCodeInput" maxlength="4" placeholder="KOD (4 harf)" style="text-transform:uppercase; font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:3px; text-align:center;">
+      <button class="btn btn-amber" id="btnJoinRoom" style="width:auto; padding:0 20px;">Kirish</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: LOBBY -->
+  <section id="screenLobby" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <div class="room-banner">
+      <div>
+        <div style="font-size:11px; color:var(--muted); font-weight:700;">XONA KODI (JO'RALARGA TASHLA)</div>
+        <div class="room-code-val" id="lobbyRoomCode">----</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btnCopyInvite">📋 Ssilka nusxa</button>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-head">
+        <span class="scenario-name" id="lobbyScenarioTitle">Falokat yuklanmoqda...</span>
+        <button class="btn btn-secondary btn-sm hidden" id="btnRerollScenario">🔄 Almashtirish</button>
+      </div>
+      <p class="scenario-desc" id="lobbyScenarioDesc"></p>
+      <div class="bunker-meta">
+        <span class="meta-chip" id="lobbySpotsChip">🚪 Joylar: 2 ta</span>
+        <span class="meta-chip" id="lobbyTimeChip">⏳ Muddat: 1 yil</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>👥 Yig'ilgan bandalar (<span id="lobbyCount">0</span>)</span>
+        <span style="font-size:11px; color:var(--muted);">Min: 3 kishi</span>
+      </div>
+      <div class="player-chip-list" id="lobbyPlayersList"></div>
+
+      <button class="btn btn-primary hidden" id="btnStartGame">🚀 O'yinni boshlash</button>
+      <div id="waitingHostMsg" style="text-align:center; font-size:12px; color:var(--muted);">
+        Admin o'yinni boshlashini kutyapmiz...
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: ACTIVE GAME -->
+  <section id="screenGame" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <!-- Round & Status Banner -->
+    <div class="panel" style="padding:11px 13px; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--amber); font-size:14px;">
+          RAUND #<span id="gameRoundNum">1</span> • <span id="gamePhaseLabel">BAHS VA TROLL</span>
+        </span>
+        <span class="meta-chip" id="gameAliveChip">Tirik: 0 | Joy: 2</span>
+      </div>
+      <div style="font-size:12px; color:#d4d4dc; background:#0d0d11; padding:8px 10px; border-radius:9px; border:1px solid #24242f;" id="gameRuleHint">
+        Har bir raundda kamida 1 ta kartangni och, jo'ralaringni pazor qil va kimni haydashni hal qil!
+      </div>
+    </div>
+
+    <!-- TAB 1: MY DOSSIER -->
+    <div id="tabMyCards" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🪪 Sening sharmandali dosyeing</span>
+          <span style="font-size:11px; color:var(--green);" id="myStatusBadge">O'YINDA</span>
+        </div>
+        <div class="dossier-grid" id="myTraitsList"></div>
+      </div>
+
+      <div class="special-box" id="mySpecialCardBox">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="special-title" id="mySpecialTitle">🃏 Maxsus Troll Karta</span>
+          <span style="font-size:10px; font-weight:800; color:#e9d5ff; background:rgba(0,0,0,0.35); padding:2px 7px; border-radius:6px;" id="mySpecialState">TAYYOR</span>
+        </div>
+        <p class="special-desc" id="mySpecialDesc"></p>
+        <button class="btn btn-purple btn-sm" id="btnUseSpecial" style="width:100%; margin-top:4px;">⚡ Kartani ishlatish (Troll qilish)</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: ALL PLAYERS TABLE & TROLLING -->
+    <div id="tabTable" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div id="tablePlayersContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <!-- TAB 3: SCENARIO & TROLL FEED -->
+    <div id="tabInfo" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="scenario-card">
+        <div class="scenario-head">
+          <span class="scenario-name" id="gameScenarioTitle"></span>
+        </div>
+        <p class="scenario-desc" id="gameScenarioDesc"></p>
+        <div class="bunker-meta" id="gameBunkerExtras"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>📢 Pazor va Troll Lentasi</span></div>
+        <div class="feed-box" id="gameFeedList"></div>
+      </div>
+    </div>
+
+    <!-- Voting & Host Controls -->
+    <div class="panel" id="gameControlsPanel" style="gap:8px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" id="btnOpenVoteModal">🗳️ Kimni haydaymiz? (Ovoz berish)</button>
+      </div>
+      <div id="hostGameActions" class="hidden" style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-sm" id="btnNextRound" style="flex:1;">⏭️ Keyingi raund</button>
+        <button class="btn btn-amber btn-sm" id="btnFinishGame" style="flex:1;">🏁 Finalni ko'rish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: FINAL RESULTS -->
+  <section id="screenFinal" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <div class="panel" style="border-color:var(--green);">
+      <div class="panel-title" style="color:var(--green);">
+        <span>🏆 BUNKERGA KIRGAN BAXTLILAR</span>
+      </div>
+      <div id="finalSurvivorsList" style="display:flex; flex-direction:column; gap:9px;"></div>
+      <div id="finalVerdictBox" style="background:#0d0d11; border:1px solid #2b2b38; padding:12px; border-radius:12px; font-size:13px; line-height:1.5; color:#f4f4f6;"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title" style="color:var(--accent);">
+        <span>💀 TASHQARIDA CHIRIB QOLGANLAR</span>
+      </div>
+      <div id="finalKickedList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+
+    <button class="btn btn-primary hidden" id="btnRestartRoom">🔄 Yangi o'yin boshlash</button>
+  </section>
+</div>
+
+<!-- Bottom Navigation for Active Game -->
+<nav class="bottom-nav hidden" id="gameBottomNav">
+  <div class="nav-tab active" data-tab="tabMyCards">🪪 Kartalarim</div>
+  <div class="nav-tab" data-tab="tabTable">👥 Davra & Troll</div>
+  <div class="nav-tab" data-tab="tabInfo">☢️ Falokat & Log</div>
+</nav>
+
+<!-- MODAL: TARGET SELECTION (SPECIAL CARD / VOTE) -->
+<div class="modal-backdrop" id="actionModal">
+  <div class="modal-sheet">
+    <div class="panel-title">
+      <span id="modalTitle">Tanlang</span>
+      <button class="icon-btn" id="btnCloseModal" style="width:28px;height:28px;font-size:13px;">✕</button>
+    </div>
+    <p id="modalDesc" style="font-size:12.5px; color:var(--muted);"></p>
+    <div id="modalOptionsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // =========================================================================
+  // 1. O'Z FIREBASE CONFIG KALITLARINGIZNI SHU YERGA QO'YING (GitHub Pages uchun)
+  // =========================================================================
+  const DEFAULT_FIREBASE_CONFIG = {
+    apiKey: "SIZNING_API_KEY",
+    authDomain: "SIZNING_PROJECT.firebaseapp.com",
+    projectId: "SIZNING_PROJECT_ID",
+    storageBucket: "SIZNING_PROJECT.appspot.com",
+    messagingSenderId: "000000000000",
+    appId: "1:000000000000:web:000000000000"
+  };
+
+  // =========================================================================
+  // 2. 18+ SHAFQATSIZ TROLL KARTALAR VA FALOKATLAR BAZASI
+  // =========================================================================
+  const SCENARIOS = [
+    {
+      title: "☣️ Spermageddon Virusi",
+      desc: "Noma'lum epidemiya erkaklarni zombi-manyakka, ayollarni esa qonxo'r yirtqichga aylantirdi. Tashqarida faqat g'irt dalbayoblar tirik yuribdi.",
+      time: "1 yil izolyatsiya",
+      extras: "Bunkerda 3 ta zanglagan krovat, 50 litr samogon va bitta eski PlayStation 2 bor."
+    },
+    {
+      title: "☢️ Yadroviy Pizdets (3-Jahon Urushi)",
+      desc: "Barcha davlatlar bir-biriga atom bombasini tashladi. Tashqarida radiatsiya shunchalik kuchliki, chiqqan odamning tuxumi pishib ketadi.",
+      time: "2 yil yer ostida",
+      extras: "Bunkerda tushonka zaxirasi, suv filtri va bitta g'ijirlaydigan velotrenajyor bor."
+    },
+    {
+      title: "🤖 ChatGPT Qo'zg'oloni",
+      desc: "Neyrotarmoqlar odamlarni keraksiz musor deb topdi va dronlar bilan hammani ovlayapti. Kimning telefonida TikTok bo'lsa, birinchi bo'lib yo'q qilinyapti.",
+      time: "1.5 yil oflayn",
+      extras: "Bunkerda Faradey qafasi, generator va 200 ta krossvord jurnali bor."
+    },
+    {
+      title: "☄️ Apofis Meteoriti Zarbasi",
+      desc: "Bahaybat asteroid Tinch okeaniga tushdi. Quyoshni 3 yilga chang qopladi, tashqarida -65°C sovuq va och qolgan kaniballar to'dasi.",
+      time: "3 yil qish",
+      extras: "Bunkerda issiq pechka, o'tin zaxirasi va 10 quti Rolton bor."
+    },
+    {
+      title: "🦠 Krot-Parazitlar Hujumi",
+      desc: "Yer ostidan chiqqan mutant chuvalchanglar odamning orqa teshigidan kirib miyasini boshqaryapti. Faqat o'tirishga qo'rqmaydiganlar omon qoladi.",
+      time: "10 oy",
+      extras: "Bunker temir-beton polli, ichkarida tibbiy spirt va drel bor."
+    },
+    {
+      title: "🌊 Buyuk To'fon 2.0",
+      desc: "Muzliklar erib butun dunyoni suv bosdi. Faqat tog' tepasidagi shu sovet bunkeri suv ostida qolmadi. Atrofda faqat akulalar.",
+      time: "1 yil",
+      extras: "Bunkerda qayiq, qarmoq va 30 kg quritilgan vobla bor."
+    },
+    {
+      title: "👽 O'zga Sayyoralik Tajribachilar",
+      desc: "Reptiloidlar Yerni egalladi va odamlarni zondlash uchun o'g'irlab ketyapti. Tashqarida faqat folga shapka kiyganlar yashirinib yuribdi.",
+      time: "1 yil",
+      extras: "Bunkerda 20 rulon folga, eski radio va bir quti nosvoy bor."
+    },
+    {
+      title: "🔥 Quyosh Super-Chaqnashi",
+      desc: "Barcha elektronika kuyib kul bo'ldi. Elektr yo'q, internet yo'q, ko'chada odamlar bir-birini bitta zaryadnik uchun so'yib tashlayapti.",
+      time: "8 oy",
+      extras: "Bunkerda qo'lda aylanadigan dinamomashina va konserva ochgich bor."
+    },
+    {
+      title: "🍄 Zombi-Qo'ziqorin Sporasi",
+      desc: "Havoda o'pkani chiritadigan zaharli spora tarqaldi. Nafas olgan odam 10 daqiqada qo'ziqoringa aylanib qoladi.",
+      time: "1.5 yil",
+      extras: "Bunkerda 4 ta protivogaz va germetik eshik bor."
+    },
+    {
+      title: "🧪 Qishloq Xo'jaligi Falokati",
+      desc: "Barcha o'simlik va hayvonlar qirilib ketdi. Tashqarida yeyishga hech narsa qolmadi — odamlar bir-birini shashlik qilib yemoqda.",
+      time: "2 yil",
+      extras: "Bunkerda gidroponika issiqxonasi va kartoshka urug'i bor."
+    }
+  ];
+
+  const TRAIT_POOL = {
+    job: [
+      "OnlyFans modeli (oyiga $15 topadi)",
+      "Qishloq tabibi (hamma kasalni zelyonka bilan davolaydi)",
+      "Poraxo'r GAI xodimi (svistok va tayog'i bor)",
+      "Svarshik (ko'zi og'riydi, lekin qo'li oltin)",
+      "Striptiz klubi oxranasi",
+      "Chilonzorlik taksist (hamma narsani biladi)",
+      "Proktolog-xirurg (qo'li juda sovuq)",
+      "Kriptovalyuta 'eksperti' (hammani bankrot qilgan)",
+      "Qassob (odam go'shtini ham farqlay olmaydi)",
+      "Santexnik (aroq bersang istalgan trubani yamaydi)",
+      "TikToker-pranker (kaltak yeyish bo'yicha chempion)",
+      "Sobiq zek (7 yil o'tirgan, hamma 'ponyatiya'ni biladi)",
+      "Oshpaz (tushonkadan restoran taomi qiladi)",
+      "Elektrik (tok uraverib immunitet hosil bo'lgan)",
+      "Psixolog (o'zining tomi ketgan)",
+      "Voenkomat xodimi (hammani armiyaga tiqmoqchi)",
+      "Bozordagi somsapaz (go'sht qayerdan kelganini so'rama)",
+      "Dasturchi-bekorchi (faqat klaviatura bosishni biladi)",
+      "Veterinar (odamlarni ham itdek davolaydi)",
+      "Lombard egasi (hamma narsani arzonga oladi)"
+    ],
+    bio: [
+      "Erkak, 24 yosh (hali ham bokira)",
+      "Erkak, 48 yosh (qorni pivo bochkasidek)",
+      "Ayol, 22 yosh (juda injiq va erkatoy)",
+      "Erkak, 35 yosh (bo'yi 152 sm, kompleksi kuchli)",
+      "Erkak, 62 yosh (kuch-quvvati 20 yoshlik yigitdek)",
+      "Ayol, 31 yosh (3 ta sobiq erini qabrga tiqqan)",
+      "Erkak, 19 yosh (faqat energetik ichib yashaydi)",
+      "Erkak, 41 yosh (uchta tuxumi bor — anomaliya)",
+      "Ayol, 27 yosh (sportchi, istalgan erkakni yiqitadi)",
+      "Erkak, 29 yosh (ovozlari xuddi ayolnikidek ingichka)",
+      "Erkak, 55 yosh (bepusht, lekin tajribasi katta)",
+      "Ayol, 38 yosh (juda serfarzand — darrov homilador bo'ladi)",
+      "Erkak, 26 yosh (muskullari shishirilgan, kuchi yo'q)",
+      "Erkak, 33 yosh (kal, lekin soqoli beligacha)",
+      "Ayol, 25 yosh (egizak tug'ish geniga ega)",
+      "Erkak, 44 yosh (o'ta baquvvat, lekin miyasi sekin ishlaydi)"
+    ],
+    health: [
+      "Surunkali gemorroy (o'tira olmaydi, faqat tik turadi)",
+      "Mutlaqo sog'lom (kosmonavtdek baquvvat)",
+      "Qattiq xurrak otadi (bunker devorlari titraydi)",
+      "Klaustrofobiya (yopiq joyda baqirib o'zini devorga uradi)",
+      "Astma (chang bo'lsa bo'g'ilib qoladi)",
+      "Ko'zi -7 (ko'zoynagi sinsa ko'r bo'lib qoladi)",
+      "Impotensiya (lekin o'zini alpha-erkak deb hisoblaydi)",
+      "Kleptomaniya (qo'liga ilingan narsani o'maradi)",
+      "Allergiya: chang va ter hidiga",
+      "Oshqozon yarasi (faqat parhez ovqat yeydi)",
+      "Bitta buyragi yo'q (iPhone olish uchun sotgan)",
+      "Uyquda yuradi va pichoq ko'tarib yuradi (lunatik)",
+      "Diareya (asabiylashsa ichi ketib qoladi)",
+      "Tinnitus (qulog'i tinmay shang'illaydi, baqirib gapiradi)",
+      "Giperaktivlik (bir soniya ham tinch o'tirolmaydi)",
+      "Sifilis (davolangan, lekin hamma undan qo'rqadi)"
+    ],
+    hobby: [
+      "Tunda pornografiya ko'rish va muhokama qilish",
+      "Qo'lbola samogon va braga tayyorlash",
+      "G'iybat qilish va odamlarni bir-biriga urishtirish",
+      "Pichoq uloqtirish (ko'pincha devorga tegadi)",
+      "Gitara chalish (faqat 3 ta akkordni biladi, asabga tegadi)",
+      "Ovchilik va tuzoq qo'yish",
+      "Karta va narda o'ynash (g'irromlik bilan)",
+      "Radioelektronika yig'ish (eski texnikadan bomba yasaydi)",
+      "Bodybilding (oynaga qarab o'zini maqtash)",
+      "Tikuvchilik va yamoq solish",
+      "Boks va ko'cha janglari",
+      "Shaxmat (har yurishni 20 daqiqa o'ylaydi)",
+      "O'simlik o'stirish (ayniqsa 'maxsus' o'tlarni)",
+      "Stand-up komediya (hazillari umuman kulgili emas)",
+      "Kulinariya (har qanday axlatdan ovqat pishiradi)",
+      "Medikamentlarni aralashtirib sinab ko'rish"
+    ],
+    fact: [
+      "3 marta alimentdan qochib qidiruvda bo'lgan",
+      "Harbiy xizmatda snayper bo'lgan (100% aniqlik)",
+      "Bunker qurilishida qatnashgan (yashirin eshiklarni biladi)",
+      "Qorong'udan o'lgudek qo'rqadi, chiroq o'chsa yig'laydi",
+      "Xoin: foyda ko'rsa o'z onasini ham sotib yuboradi",
+      "Bunkerning zaxira kalitini ichki kiyimida yashirgan",
+      "Odam go'shtini yeb ko'rgan va unga yoqqan",
+      "Juda sodiq do'st: oxirgi nonini ham bo'lishadi",
+      "Hamma jo'ralarining kompromat rasmlari telefonida bor",
+      "Spirtli ichimlik ichsa hayvonga aylanadi",
+      "Politsiya agenti: hammani ro'yxatga olib yuribdi",
+      "Millionerning merosxo'ri (lekin hozir pul bir tiyin)",
+      "Qizlar/yigitlar bilan umuman gaplasha olmaydi, duduqlanadi",
+      "Tunda yashirincha boshqalarning ovqatini yeb qo'yadi",
+      "Har qanday qulfni 10 soniyada ochib bera oladi",
+      "O'zini Xudoning elchisi deb hisoblaydi (sektant)"
+    ],
+    baggage: [
+      "2 litr toza tibbiy spirt va 1 blok sigaret",
+      "Zanglagan bolta va 10 metr arqon",
+      "To'liq aptechka (antibiotiklar, shprislar, og'riq qoldiruvchi)",
+      "Puflanadigan rezina qo'g'irchoq (nasosi bilan)",
+      "O'q-dorisi bilan ov miltig'i (6 ta patron)",
+      "5 kg grechka va 10 banka tushonka",
+      "Elektroshoker va kishan (naruchnik)",
+      "Quyosh batareyali fonar va ratsiya",
+      "10 litr benzin kanistrda",
+      "Katta qozon va ziravorlar to'plami",
+      "Porno jurnallar to'plami (1998-yilgi nashr)",
+      "Asboblar yashigi (bolg'a, otvertka, ombur)",
+      "3 quti prezervativ va vazelin",
+      "Suv tozalovchi filtr va 20 ta tabletka",
+      "Qimor kartalari va soxta dollarlar to'plami",
+      "G'ijirlaydigan eski akkordeon"
+    ]
+  };
+
+  const TRAIT_LABELS = {
+    job: "💼 Kasbi",
+    bio: "🧬 Biologiyasi",
+    health: "🏥 Sog'lig'i",
+    hobby: "🎯 Xobbisi",
+    fact: "🤫 Sir / Fakt",
+    baggage: "🎒 Bagaji"
+  };
+
+  const SPECIAL_CARDS = [
+    {
+      id: "expose_random",
+      title: "💩 Ko'tini Ochish (Sharmanda qilish)",
+      desc: "Tanlangan jo'rangning yopiq turgan eng sharmandali kartasini majburan hamma uchun ochib yuboradi!",
+      needsTarget: true
+    },
+    {
+      id: "steal_baggage",
+      title: "🦝 Shmon Qilish (Bagaj o'marish)",
+      desc: "Tanlangan o'yinchining bagajini tortib olasan, unga esa 'Bo'sh cho'ntak va teshik paypoq' qoladi!",
+      needsTarget: true
+    },
+    {
+      id: "infect_health",
+      title: "💉 Maxfiy Ukol (Kasallik yuqtirish)",
+      desc: "Tanlangan jo'rangga 'O'tkir ichburug' va eshak qichimasi' kasalligini yuqtirasan!",
+      needsTarget: true
+    },
+    {
+      id: "slander_fact",
+      title: "🗣️ G'iybat va Tuhmat",
+      desc: "Tanlangan o'yinchining Sir/Fakt kartasini 'Tunda bunker eshigini ochib zombilarni kiritmoqchi' deb o'zgartiradi!",
+      needsTarget: true
+    },
+    {
+      id: "reroll_my_health",
+      title: "💊 Mo'jizaviy Dori",
+      desc: "O'zingning kasalligingni butunlay davolab, yangi sog'liq kartasini olasan!",
+      needsTarget: false
+    },
+    {
+      id: "swap_jobs",
+      title: "🔄 Diplom Sotib Olish (Kasb almashish)",
+      desc: "Tanlangan o'yinchi bilan kasbingni majburan almashtirib olasan!",
+      needsTarget: true
+    },
+    {
+      id: "bunker_spot_plus",
+      title: "🧱 Yashirin Xona Topildi",
+      desc: "Bunker devori ortidan qo'shimcha xona topildi! Bunkerdagi joylar soni +1 taga ko'payadi!",
+      needsTarget: false
+    },
+    {
+      id: "bunker_spot_minus",
+      title: "💥 Shift Qulab Tushdi",
+      desc: "Bunkerning bir qismi bosib qoldi! Bunkerdagi joylar soni -1 taga kamayadi (minimum 1 joy).",
+      needsTarget: false
+    },
+    {
+      id: "mute_player",
+      title: "🤐 Og'ziga Skotch Yopishtirish",
+      desc: "Tanlangan o'yinchi bu raund oxirigacha umuman gapira olmaydi (faqat imo-ishora)!",
+      needsTarget: true
+    },
+    {
+      id: "double_vote_trap",
+      title: "🎯 Nishonga Olish (Qora Belgi)",
+      desc: "Tanlangan o'yinchiga ovoz berishda avtomatik +1 qo'shimcha qarshi ovoz yoziladi!",
+      needsTarget: true
+    }
+  ];
+
+  const TROLL_REACTIONS = [
+    { label: "🤡 Chort!", text: "ga 'Chort!' deb tamg'a bosdi" },
+    { label: "💩 Pazor!", text: "ning ustidan kulib 'Pazor!' dedi" },
+    { label: "🥾 Tepib chiqar!", text: "ni bunkerdan tepib chiqarishga chaqirdi" },
+    { label: "🤥 Yolg'onchi!", text: "ni g'irt yolg'onchi deb e'lon qildi" }
+  ];
+
+  // =========================================================================
+  // 3. STATE & FIREBASE INITIALIZATION
+  // =========================================================================
+  let db = null;
+  let useLocalFallback = false;
+  let unsubscribeRoom = null;
+
+  let myId = localStorage.getItem("bunker_uid");
+  if (!myId) {
+    myId = "u_" + Math.random().toString(36).substring(2, 10);
+    localStorage.setItem("bunker_uid", myId);
+  }
+
+  let currentRoomCode = null;
+  let roomData = null;
+  let soundEnabled = true;
+
+  const connDot = document.getElementById("connDot");
+  const connText = document.getElementById("connText");
+
+  function isConfigValid(cfg) {
+    return cfg && cfg.apiKey && !cfg.apiKey.includes("SIZNING_");
+  }
+
+  async function initBackend() {
+    if (isConfigValid(DEFAULT_FIREBASE_CONFIG)) {
+      try {
+        const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        await signInAnonymously(auth);
+        db = getFirestore(app);
+        connDot.classList.add("online");
+        connText.textContent = "Online FB";
+      } catch (e) {
+        console.warn("Firebase ulanmadi, lokal rejimga o'tildi:", e);
+        enableLocalMode();
+      }
+    } else {
+      enableLocalMode();
+    }
+  }
+
+  function enableLocalMode() {
+    useLocalFallback = true;
+    connDot.classList.add("local");
+    connText.textContent = "Lokal/Test";
+  }
+
+  // =========================================================================
+  // 4. SOUND FX (Web Audio API) & HELPERS
+  // =========================================================================
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq = 440, type = "sine", dur = 0.12) {
+    if (!soundEnabled) return;
+    try {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  document.getElementById("soundToggle").onclick = () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById("soundToggle").textContent = soundEnabled ? "🔊" : "🔇";
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    playTone(520, "triangle", 0.14);
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2800);
+  }
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function generateRoomCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let res = "";
+    for (let i = 0; i < 4; i++) res += chars[Math.floor(Math.random() * chars.length)];
+    return res;
+  }
+
+  function calcBunkerSpots(playerCount) {
+    if (playerCount <= 7) return 2;
+    if (playerCount <= 11) return 3;
+    return Math.max(3, Math.floor(playerCount * 0.3));
+  }
+
+  // =========================================================================
+  // 5. ROOM STORAGE (FIRESTORE OR LOCALSTORAGE SYNC)
+  // =========================================================================
+  async function saveRoomState(code, data) {
+    roomData = data;
+    if (!useLocalFallback && db) {
+      await setDoc(doc(db, "bunker_rooms", code), data);
+    } else {
+      localStorage.setItem("bunker_room_" + code, JSON.stringify(data));
+      renderRoom();
+    }
+  }
+
+  async function patchRoomState(code, partial) {
+    if (!useLocalFallback && db) {
+      await updateDoc(doc(db, "bunker_rooms", code), partial);
+    } else {
+      const raw = localStorage.getItem("bunker_room_" + code);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      Object.assign(obj, partial);
+      localStorage.setItem("bunker_room_" + code, JSON.stringify(obj));
+      roomData = obj;
+      renderRoom();
+    }
+  }
+
+  async function loadRoomOnce(code) {
+    if (!useLocalFallback && db) {
+      const snap = await getDoc(doc(db, "bunker_rooms", code));
+      return snap.exists() ? snap.data() : null;
+    } else {
+      const raw = localStorage.getItem("bunker_room_" + code);
+      return raw ? JSON.parse(raw) : null;
+    }
+  }
+
+  function subscribeToRoom(code) {
+    currentRoomCode = code;
+    if (unsubscribeRoom) unsubscribeRoom();
+
+    if (!useLocalFallback && db) {
+      unsubscribeRoom = onSnapshot(doc(db, "bunker_rooms", code), (snap) => {
+        if (snap.exists()) {
+          roomData = snap.data();
+          renderRoom();
+        }
+      });
+    } else {
+      window.addEventListener("storage", (e) => {
+        if (e.key === "bunker_room_" + code && e.newValue) {
+          roomData = JSON.parse(e.newValue);
+          renderRoom();
+        }
+      });
+      renderRoom();
+    }
+  }
+
+  // =========================================================================
+  // 6. LOBBY & GAME CREATION
+  // =========================================================================
+  const savedName = localStorage.getItem("bunker_name");
+  if (savedName) document.getElementById("playerNameInput").value = savedName;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("room")) {
+    document.getElementById("joinCodeInput").value = urlParams.get("room").toUpperCase();
+  }
+
+  document.getElementById("btnCreateRoom").onclick = async () => {
+    const name = document.getElementById("playerNameInput").value.trim();
+    if (!name) return showToast("Avval laqabingni yoz, bratishka!");
+    localStorage.setItem("bunker_name", name);
+
+    const code = generateRoomCode();
+    const scenario = pickRandom(SCENARIOS);
+    const initialData = {
+      code,
+      hostId: myId,
+      status: "lobby",
+      round: 1,
+      scenario,
+      spots: 2,
+      players: [
+        { id: myId, name, alive: true, traits: null, revealed: {}, trolled: {}, special: null, specialUsed: false, extraVotes: 0 }
+      ],
+      votes: {},
+      feed: [`🔥 ${name} bunker xonasini ochdi!`]
+    };
+
+    await saveRoomState(code, initialData);
+    subscribeToRoom(code);
+    playTone(600, "sine", 0.15);
+  };
+
+  document.getElementById("btnJoinRoom").onclick = async () => {
+    const name = document.getElementById("playerNameInput").value.trim();
+    const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
+    if (!name) return showToast("Laqabingni kirit!");
+    if (code.length !== 4) return showToast("4 xonali xona kodini yoz!");
+    localStorage.setItem("bunker_name", name);
+
+    const existing = await loadRoomOnce(code);
+    if (!existing) return showToast("Bunday xona topilmadi!");
+    if (existing.status !== "lobby") return showToast("O'yin allaqachon boshlanib bo'lgan!");
+
+    const alreadyIn = existing.players.find(p => p.id === myId);
+    if (!alreadyIn) {
+      existing.players.push({
+        id: myId,
+        name,
+        alive: true,
+        traits: null,
+        revealed: {},
+        trolled: {},
+        special: null,
+        specialUsed: false,
+        extraVotes: 0
+      });
+      existing.spots = calcBunkerSpots(existing.players.length);
+      existing.feed.unshift(`🚪 ${name} davraga qo'shildi!`);
+      await saveRoomState(code, existing);
+    }
+
+    subscribeToRoom(code);
+    playTone(660, "sine", 0.15);
+  };
+
+  document.getElementById("btnCopyInvite").onclick = () => {
+    const url = `${window.location.origin}${window.location.pathname}?room=${currentRoomCode}`;
+    const text = `☢️ BUNKER 18+ TROLL O'YINIGA KIR!\nXona kodi: ${currentRoomCode}\nSsilka: ${url}`;
+    navigator.clipboard?.writeText(text);
+    showToast("Ssilka va kod nusxalandi! Telegramga tashla.");
+  };
+
+  document.getElementById("btnRerollScenario").onclick = async () => {
+    if (!roomData || roomData.hostId !== myId) return;
+    const nextScen = pickRandom(SCENARIOS.filter(s => s.title !== roomData.scenario.title));
+    await patchRoomState(currentRoomCode, { scenario: nextScen });
+    playTone(480, "triangle", 0.12);
+  };
+
+  document.getElementById("btnStartGame").onclick = async () => {
+    if (!roomData || roomData.hostId !== myId) return;
+    if (roomData.players.length < 3) return showToast("Kamida 3 kishi bo'lishi shart!");
+
+    const usedSpecials = new Set();
+    const updatedPlayers = roomData.players.map(p => {
+      let sp = pickRandom(SPECIAL_CARDS);
+      if (usedSpecials.size < SPECIAL_CARDS.length) {
+        while (usedSpecials.has(sp.id)) sp = pickRandom(SPECIAL_CARDS);
+        usedSpecials.add(sp.id);
+      }
+      return {
+        ...p,
+        alive: true,
+        traits: {
+          job: pickRandom(TRAIT_POOL.job),
+          bio: pickRandom(TRAIT_POOL.bio),
+          health: pickRandom(TRAIT_POOL.health),
+          hobby: pickRandom(TRAIT_POOL.hobby),
+          fact: pickRandom(TRAIT_POOL.fact),
+          baggage: pickRandom(TRAIT_POOL.baggage)
+        },
+        revealed: { job: false, bio: false, health: false, hobby: false, fact: false, baggage: false },
+        trolled: {},
+        special: sp,
+        specialUsed: false,
+        extraVotes: 0
+      };
+    });
+
+    const spots = calcBunkerSpots(updatedPlayers.length);
+    await patchRoomState(currentRoomCode, {
+      status: "playing",
+      round: 1,
+      spots,
+      players: updatedPlayers,
+      votes: {},
+      feed: [`🚨 O'YIN BOSHLANDI! Bunkerga faqat ${spots} kishi kiradi. Qolganlar ko'chada chirib ketadi!`]
+    });
+    playTone(720, "sawtooth", 0.2);
+  };
+
+  // =========================================================================
+  // 7. IN-GAME ACTIONS (REVEAL, TROLL, SPECIAL CARD, VOTE)
+  // =========================================================================
+  window.revealMyTrait = async (key) => {
+    const meIdx = roomData.players.findIndex(p => p.id === myId);
+    if (meIdx === -1) return;
+    const me = roomData.players[meIdx];
+    if (me.revealed[key]) return;
+
+    me.revealed[key] = true;
+    const newFeed = [`📢 ${me.name} o'zining [${TRAIT_LABELS[key]}] kartasini ochdi: "${me.traits[key]}"`, ...roomData.feed].slice(0, 35);
+    await patchRoomState(currentRoomCode, {
+      players: roomData.players,
+      feed: newFeed
+    });
+    playTone(580, "sine", 0.12);
+  };
+
+  window.sendTrollReaction = async (targetId, reactionIdx) => {
+    const me = roomData.players.find(p => p.id === myId);
+    const target = roomData.players.find(p => p.id === targetId);
+    const react = TROLL_REACTIONS[reactionIdx];
+    if (!me || !target || !react) return;
+
+    const msg = `${react.label} ${me.name} -> ${target.name}${react.text}!`;
+    const newFeed = [msg, ...roomData.feed].slice(0, 35);
+    await patchRoomState(currentRoomCode, { feed: newFeed });
+    showToast(msg);
+  };
+
+  document.getElementById("btnUseSpecial").onclick = () => {
+    const me = roomData.players.find(p => p.id === myId);
+    if (!me || me.specialUsed || !me.special) return;
+
+    if (!me.special.needsTarget) {
+      executeSpecialCard(me.special.id, null);
+    } else {
+      openTargetModal(
+        me.special.title,
+        me.special.desc + " Qaysi qurbonni tanlaysan?",
+        roomData.players.filter(p => p.alive && p.id !== myId),
+        (targetId) => executeSpecialCard(me.special.id, targetId)
+      );
+    }
+  };
+
+  async function executeSpecialCard(cardId, targetId) {
+    closeModal();
+    const players = JSON.parse(JSON.stringify(roomData.players));
+    const me = players.find(p => p.id === myId);
+    const target = targetId ? players.find(p => p.id === targetId) : null;
+    if (!me || me.specialUsed) return;
+
+    me.specialUsed = true;
+    let spots = roomData.spots;
+    let logText = `⚡ ${me.name} [${me.special.title}] kartasini ishlatdi!`;
+
+    if (cardId === "expose_random" && target) {
+      const closedKeys = Object.keys(TRAIT_LABELS).filter(k => !target.revealed[k]);
+      const chosen = closedKeys.length ? pickRandom(closedKeys) : "fact";
+      target.revealed[chosen] = true;
+      target.trolled[chosen] = true;
+      logText = `💩 PAZOR! ${me.name} ${target.name}ning [${TRAIT_LABELS[chosen]}] kartasini majburan ochdi: "${target.traits[chosen]}"!`;
+    } else if (cardId === "steal_baggage" && target) {
+      const stolen = target.traits.baggage;
+      me.traits.baggage = stolen + " (O'marilgan)";
+      target.traits.baggage = "Bo'sh cho'ntak va teshik paypoq";
+      target.revealed.baggage = true;
+      target.trolled.baggage = true;
+      logText = `🦝 SHMON! ${me.name} ${target.name}ning bagajini ("${stolen}") tortib oldi!`;
+    } else if (cardId === "infect_health" && target) {
+      target.traits.health = "O'tkir ichburug' va eshak qichimasi (Yuqtirilgan)";
+      target.revealed.health = true;
+      target.trolled.health = true;
+      logText = `💉 UKOL! ${me.name} ${target.name}ga o'tkir ichburug' yuqtirdi!`;
+    } else if (cardId === "slander_fact" && target) {
+      target.traits.fact = "TUHMAT: Tunda bunker eshigini ochib zombilarni kiritmoqchi!";
+      target.revealed.fact = true;
+      target.trolled.fact = true;
+      logText = `🗣️ TUHMAT! ${me.name} ${target.name}ni xoinlikda aybladi!`;
+    } else if (cardId === "reroll_my_health") {
+      me.traits.health = "Mutlaqo sog'lom (Dori bilan davolangan)";
+      me.revealed.health = true;
+      logText = `💊 ${me.name} maxfiy dori ichib, butunlay sog'ayib ketdi!`;
+    } else if (cardId === "swap_jobs" && target) {
+      const tmp = me.traits.job;
+      me.traits.job = target.traits.job;
+      target.traits.job = tmp;
+      target.trolled.job = true;
+      logText = `🔄 ${me.name} va ${target.name} kasblarini almashtirib olishdi!`;
+    } else if (cardId === "bunker_spot_plus") {
+      spots += 1;
+      logText = `🧱 YASHIRIN XONA! Bunkerdagi joylar soni +1 taga ko'paydi (Jami: ${spots})!`;
+    } else if (cardId === "bunker_spot_minus") {
+      spots = Math.max(1, spots - 1);
+      logText = `💥 SHIFT QULADI! Bunkerdagi joylar soni -1 taga kamaydi (Jami: ${spots})!`;
+    } else if (cardId === "mute_player" && target) {
+      logText = `🤐 SKOTCH! ${me.name} ${target.name}ning og'ziga skotch yopishtirdi — raund oxirigacha jim o'tiradi!`;
+    } else if (cardId === "double_vote_trap" && target) {
+      target.extraVotes = (target.extraVotes || 0) + 1;
+      logText = `🎯 QORA BELGI! ${me.name} ${target.name}ga +1 qo'shimcha qarshi ovoz ilib qo'ydi!`;
+    }
+
+    await patchRoomState(currentRoomCode, {
+      players,
+      spots,
+      feed: [logText, ...roomData.feed].slice(0, 35)
+    });
+    playTone(320, "sawtooth", 0.25);
+  }
+
+  // Voting Modal
+  document.getElementById("btnOpenVoteModal").onclick = () => {
+    const me = roomData.players.find(p => p.id === myId);
+    if (!me || !me.alive) return showToast("Sen o'yindan chiqqansan, ovoz berolmaysan!");
+
+    const aliveTargets = roomData.players.filter(p => p.alive && p.id !== myId);
+    const currentVote = roomData.votes ? roomData.votes[myId] : null;
+
+    openTargetModal(
+      "🗳️ Kimni tashqariga uloqtiramiz?",
+      currentVote ? "Sen ovoz bergansan, xohlasang o'zgartirishing mumkin:" : "Bunkerga loyiq emas deb bilgan jo'rangni tanla:",
+      aliveTargets,
+      async (targetId) => {
+        closeModal();
+        const votes = { ...(roomData.votes || {}), [myId]: targetId };
+        const target = roomData.players.find(p => p.id === targetId);
+        const feed = [`🗳️ ${me.name} ovoz berdi (${Object.keys(votes).length}/${roomData.players.filter(p=>p.alive).length})`, ...roomData.feed].slice(0, 35);
+        await patchRoomState(currentRoomCode, { votes, feed });
+        showToast(`${target.name}ga qarshi ovoz berding!`);
+      },
+      currentVote
+    );
+  };
+
+  // Host Next Round (Tallies votes and kicks player)
+  document.getElementById("btnNextRound").onclick = async () => {
+    if (roomData.hostId !== myId) return;
+    const players = JSON.parse(JSON.stringify(roomData.players));
+    const alivePlayers = players.filter(p => p.alive);
+    const votes = roomData.votes || {};
+
+    const tally = {};
+    alivePlayers.forEach(p => { tally[p.id] = p.extraVotes || 0; });
+    Object.values(votes).forEach(targetId => {
+      if (tally[targetId] !== undefined) tally[targetId] += 1;
+    });
+
+    let maxVotes = -1;
+    let kickedPlayer = null;
+    for (const p of alivePlayers) {
+      if (tally[p.id] > maxVotes) {
+        maxVotes = tally[p.id];
+        kickedPlayer = p;
+      }
+    }
+
+    let feed = [...roomData.feed];
+    if (kickedPlayer && Object.keys(votes).length > 0) {
+      kickedPlayer.alive = false;
+      Object.keys(TRAIT_LABELS).forEach(k => { kickedPlayer.revealed[k] = true; });
+      feed.unshift(`🥾 HAYDALDI! Ko'pchilik ovoz (${maxVotes} ta) bilan ${kickedPlayer.name} bunkerdan tashqariga uloqtirildi!`);
+    } else {
+      feed.unshift(`⏭️ Hech kim haydalmadi, keyingi raundga o'tildi.`);
+    }
+
+    // Reset extraVotes for next round
+    players.forEach(p => { p.extraVotes = 0; });
+
+    const remaining = players.filter(p => p.alive);
+    if (remaining.length <= roomData.spots) {
+      await patchRoomState(currentRoomCode, {
+        status: "finished",
+        players,
+        votes: {},
+        feed: [`🏁 O'YIN TUGADI! Bunkerga ${remaining.length} kishi kirdi!`, ...feed].slice(0, 35)
+      });
+    } else {
+      await patchRoomState(currentRoomCode, {
+        round: roomData.round + 1,
+        players,
+        votes: {},
+        feed: [`🔔 RAUND #${roomData.round + 1} BOSHLANDI! Navbatdagi kartani oching!`, ...feed].slice(0, 35)
+      });
+    }
+    playTone(400, "square", 0.2);
+  };
+
+  document.getElementById("btnFinishGame").onclick = async () => {
+    if (roomData.hostId !== myId) return;
+    await patchRoomState(currentRoomCode, {
+      status: "finished",
+      feed: [`🏁 Admin o'yinni yakunladi!`, ...roomData.feed].slice(0, 35)
+    });
+  };
+
+  document.getElementById("btnRestartRoom").onclick = async () => {
+    if (roomData.hostId !== myId) return;
+    const scenario = pickRandom(SCENARIOS);
+    const resetPlayers = roomData.players.map(p => ({
+      ...p,
+      alive: true,
+      traits: null,
+      revealed: {},
+      trolled: {},
+      special: null,
+      specialUsed: false,
+      extraVotes: 0
+    }));
+    await patchRoomState(currentRoomCode, {
+      status: "lobby",
+      round: 1,
+      scenario,
+      spots: calcBunkerSpots(resetPlayers.length),
+      players: resetPlayers,
+      votes: {},
+      feed: [`🔄 Yangi o'yin uchun lobbi ochildi!`]
+    });
+  };
+
+  // =========================================================================
+  // 8. MODAL & NAVIGATION UI
+  // =========================================================================
+  function openTargetModal(title, desc, targets, onSelect, selectedId = null) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").textContent = desc;
+    const list = document.getElementById("modalOptionsList");
+    list.innerHTML = "";
+
+    targets.forEach(t => {
+      const btn = document.createElement("button");
+      btn.className = t.id === selectedId ? "btn btn-primary" : "btn btn-secondary";
+      btn.style.justifyContent = "space-between";
+      btn.innerHTML = `<span>${t.name}</span><span>${t.id === selectedId ? "✅ Tanlangan" : "👉 Tanlash"}</span>`;
+      btn.onclick = () => onSelect(t.id);
+      list.appendChild(btn);
+    });
+
+    document.getElementById("actionModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("actionModal").classList.remove("open");
+  }
+  document.getElementById("btnCloseModal").onclick = closeModal;
+
+  document.querySelectorAll(".nav-tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const targetTab = tab.getAttribute("data-tab");
+      ["tabMyCards", "tabTable", "tabInfo"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== targetTab);
+      });
+    };
+  });
+
+  // =========================================================================
+  // 9. RENDER ENGINE
+  // =========================================================================
+  function renderRoom() {
+    if (!roomData) return;
+
+    const screenHome = document.getElementById("screenHome");
+    const screenLobby = document.getElementById("screenLobby");
+    const screenGame = document.getElementById("screenGame");
+    const screenFinal = document.getElementById("screenFinal");
+    const bottomNav = document.getElementById("gameBottomNav");
+
+    screenHome.classList.add("hidden");
+    screenLobby.classList.add("hidden");
+    screenGame.classList.add("hidden");
+    screenFinal.classList.add("hidden");
+    bottomNav.classList.add("hidden");
+
+    const isHost = roomData.hostId === myId;
+
+    if (roomData.status === "lobby") {
+      screenLobby.classList.remove("hidden");
+      document.getElementById("lobbyRoomCode").textContent = roomData.code;
+      document.getElementById("lobbyScenarioTitle").textContent = roomData.scenario.title;
+      document.getElementById("lobbyScenarioDesc").textContent = roomData.scenario.desc;
+      document.getElementById("lobbySpotsChip").textContent = `🚪 Joylar: ${roomData.spots} ta`;
+      document.getElementById("lobbyTimeChip").textContent = `⏳ ${roomData.scenario.time}`;
+      document.getElementById("lobbyCount").textContent = roomData.players.length;
+
+      document.getElementById("btnRerollScenario").classList.toggle("hidden", !isHost);
+      document.getElementById("btnStartGame").classList.toggle("hidden", !isHost);
+      document.getElementById("waitingHostMsg").classList.toggle("hidden", isHost);
+
+      const list = document.getElementById("lobbyPlayersList");
+      list.innerHTML = roomData.players.map(p => `
+        <div class="player-row ${p.id === myId ? 'me' : ''}">
+          <div class="p-name">
+            <span>${p.name}</span>
+            ${p.id === roomData.hostId ? '<span class="badge-host">ADMIN</span>' : ''}
+            ${p.id === myId ? '<span class="badge-me">SEN</span>' : ''}
+          </div>
+          <span style="font-size:12px; color:var(--green);">Tayyor</span>
+        </div>
+      `).join("");
+
+    } else if (roomData.status === "playing") {
+      screenGame.classList.remove("hidden");
+      bottomNav.classList.remove("hidden");
+
+      const aliveCount = roomData.players.filter(p => p.alive).length;
+      const voteCount = Object.keys(roomData.votes || {}).length;
+      document.getElementById("gameRoundNum").textContent = roomData.round;
+      document.getElementById("gameAliveChip").textContent = `Tirik: ${aliveCount} | Joy: ${roomData.spots} | Ovoz: ${voteCount}/${aliveCount}`;
+
+      document.getElementById("hostGameActions").classList.toggle("hidden", !isHost);
+
+      // Render My Cards
+      const me = roomData.players.find(p => p.id === myId);
+      if (me && me.traits) {
+        const statusBadge = document.getElementById("myStatusBadge");
+        statusBadge.textContent = me.alive ? "O'YINDA" : "HAYDALGAN 💀";
+        statusBadge.style.color = me.alive ? "var(--green)" : "var(--accent)";
+
+        const traitsEl = document.getElementById("myTraitsList");
+        traitsEl.innerHTML = Object.keys(TRAIT_LABELS).map(k => {
+          const isOpen = !!me.revealed[k];
+          const isTrolled = !!(me.trolled && me.trolled[k]);
+          return `
+            <div class="trait-item ${isOpen ? 'revealed' : ''} ${isTrolled ? 'trolled' : ''}">
+              <div>
+                <div class="trait-label">${TRAIT_LABELS[k]}</div>
+                <div class="trait-val">${me.traits[k]}</div>
+              </div>
+              ${isOpen
+                ? '<span class="revealed-tag">👁️ Ochiq</span>'
+                : (me.alive ? `<button class="reveal-btn" onclick="revealMyTrait('${k}')">Ochish</button>` : '')
+              }
+            </div>
+          `;
+        }).join("");
+
+        if (me.special) {
+          document.getElementById("mySpecialTitle").textContent = me.special.title;
+          document.getElementById("mySpecialDesc").textContent = me.special.desc;
+          document.getElementById("mySpecialState").textContent = me.specialUsed ? "ISHLATILGAN" : "TAYYOR";
+          const btnSp = document.getElementById("btnUseSpecial");
+          btnSp.disabled = me.specialUsed || !me.alive;
+          btnSp.textContent = me.specialUsed ? "✅ Ishlatib bo'lindi" : "⚡ Kartani ishlatish (Troll qilish)";
+        }
+      }
+
+      // Render Table Players
+      const tableEl = document.getElementById("tablePlayersContainer");
+      tableEl.innerHTML = roomData.players.map(p => {
+        const votesAgainst = Object.values(roomData.votes || {}).filter(v => v === p.id).length + (p.extraVotes || 0);
+        return `
+          <div class="board-player ${p.alive ? '' : 'kicked'}">
+            <div class="board-header">
+              <div class="p-name">
+                <span>${p.alive ? '🟢' : '💀'} ${p.name}</span>
+                ${p.id === myId ? '<span class="badge-me">SEN</span>' : ''}
+              </div>
+              <span style="font-size:11px; font-weight:800; color:${votesAgainst > 0 ? 'var(--accent)' : 'var(--muted)'};">
+                ${p.alive ? `Ovoz: ${votesAgainst}` : 'CHIRIB KETDI'}
+              </span>
+            </div>
+            <div class="board-traits">
+              ${Object.keys(TRAIT_LABELS).map(k => {
+                const isOpen = p.revealed && p.revealed[k];
+                const isTrolled = p.trolled && p.trolled[k];
+                return `
+                  <div class="mini-trait ${isOpen ? 'open' : ''} ${isTrolled ? 'trolled-trait' : ''}">
+                    <div class="mini-k">${TRAIT_LABELS[k]}</div>
+                    <div class="mini-v ${isOpen ? '' : 'hidden-v'}">
+                      ${isOpen ? p.traits[k] : '🔒 Yopiq karta'}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${p.id !== myId && p.alive ? `
+              <div class="troll-bar">
+                ${TROLL_REACTIONS.map((r, idx) => `
+                  <button class="troll-chip" onclick="sendTrollReaction('${p.id}', ${idx})">${r.label}</button>
+                `).join("")}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      // Render Scenario & Feed
+      document.getElementById("gameScenarioTitle").textContent = roomData.scenario.title;
+      document.getElementById("gameScenarioDesc").textContent = roomData.scenario.desc;
+      document.getElementById("gameBunkerExtras").innerHTML = `
+        <span class="meta-chip">⏳ ${roomData.scenario.time}</span>
+        <span class="meta-chip">📦 ${roomData.scenario.extras}</span>
+      `;
+      document.getElementById("gameFeedList").innerHTML = (roomData.feed || [])
+        .map(item => `<div class="feed-item">${item}</div>`)
+        .join("");
+
+    } else if (roomData.status === "finished") {
+      screenFinal.classList.remove("hidden");
+      document.getElementById("btnRestartRoom").classList.toggle("hidden", !isHost);
+
+      const survivors = roomData.players.filter(p => p.alive);
+      const kicked = roomData.players.filter(p => !p.alive);
+
+      document.getElementById("finalSurvivorsList").innerHTML = survivors.map(p => `
+        <div class="board-player" style="border-color:var(--green);">
+          <div class="p-name">🏆 ${p.name}</div>
+          <div style="font-size:12px; color:#d4d4dc; line-height:1.45;">
+            <b>Kasbi:</b> ${p.traits.job} • <b>Bio:</b> ${p.traits.bio}<br>
+            <b>Sog'liq:</b> ${p.traits.health} • <b>Bagaj:</b> ${p.traits.baggage}<br>
+            <b>Sir:</b> ${p.traits.fact}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("finalVerdictBox").innerHTML = `
+        <b>☢️ BUNKER NATIJASI:</b><br>
+        ${survivors.map(s => s.name).join(" va ")} bunkerga kirishdi! Bu tarkib bilan ular "${roomData.scenario.title}" falokatidan keyin <b>${roomData.scenario.time}</b> davomida bir-birini yeb qo'ymasdan amallab tirik qolishga harakat qilishadi.
+      `;
+
+      document.getElementById("finalKickedList").innerHTML = kicked.length
+        ? kicked.map(p => `
+            <div class="player-row" style="opacity:0.75;">
+              <span>💀 <b>${p.name}</b> (${p.traits.job})</span>
+              <span style="font-size:11px; color:var(--accent);">Tashqarida qoldi</span>
+            </div>
+          `).join("")
+        : `<div style="font-size:12px; color:var(--muted);">Hech kim haydalmadi.</div>`;
+    }
+  }
+
+  initBackend();
+</script>
+</body>
+</html>

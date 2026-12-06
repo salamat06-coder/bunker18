@@ -315,6 +315,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
+    flex-wrap: wrap;
   }
   .badge-host {
     font-size: 10px;
@@ -331,6 +332,15 @@
     padding: 2px 6px;
     border-radius: 5px;
     font-weight: 800;
+  }
+  .badge-shame {
+    font-size: 10px;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 800;
+    text-transform: uppercase;
   }
 
   .dossier-grid {
@@ -740,15 +750,15 @@
   <section id="screenFinal" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
     <div class="panel" style="border-color:var(--green);">
       <div class="panel-title" style="color:var(--green);">
-        <span>🏆 BUNKERGA KIRGAN BAXTLILAR</span>
+        <span>🏆 BUNKERGA KIRGAN SHARMANDALAR</span>
       </div>
       <div id="finalSurvivorsList" style="display:flex; flex-direction:column; gap:9px;"></div>
-      <div id="finalVerdictBox" style="background:#0d0d11; border:1px solid #2b2b38; padding:12px; border-radius:12px; font-size:13px; line-height:1.55; color:#f4f4f6;"></div>
+      <div id="finalVerdictBox" style="background:#0d0d11; border:1px solid #2b2b38; padding:13px; border-radius:12px; font-size:13px; line-height:1.55; color:#f4f4f6;"></div>
     </div>
 
     <div class="panel">
       <div class="panel-title" style="color:var(--accent);">
-        <span>💀 TASHQARIDA CHIRIB QOLGANLAR</span>
+        <span>💀 TASHQARIDA QOLGANLARNING KULGILI O'LIMI</span>
       </div>
       <div id="finalKickedList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
@@ -779,9 +789,6 @@
   import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // =========================================================================
-  // 1. O'Z FIREBASE CONFIG KALITLARINGIZNI SHU YERGA QO'YING
-  // =========================================================================
   const DEFAULT_FIREBASE_CONFIG = {
     apiKey: "AIzaSyDvscOkRqvSOwuCE3oG1DbEisAE6I3Cwgk",
     authDomain: "bunker-plus.firebaseapp.com",
@@ -792,13 +799,10 @@
     measurementId: "G-S2HK4E9MBS"
   };
 
-  // =========================================================================
-  // 2. KENGAYTIRILGAN 18+ TROLL KARTALAR VA FALOKATLAR BAZASI (26–30 TA)
-  // =========================================================================
   const SCENARIOS = [
     {
       title: "☣️ Spermageddon Virusi",
-      desc: "Noma'lum epidemiya erkaklarni quturgan zombi-manyakka, ayollarni esa qonxo'r yirtqichga aylantirdi. Tashqarida faqat g'irt dalbayoblar va sikilgan miyalar tirik yuribdi.",
+      desc: "Noma'lum epidemiya erkaklarni quturgan zombi-manyakka, ayollarni esa qonxo'r yirtqichga aylantirdi. Tashqarida faqat g'irt dalbayoblar tirik yuribdi.",
       time: "1 yil izolyatsiya",
       extras: "Bunkerda 3 ta zanglagan krovat, 50 litr samogon va bitta eski PlayStation 2 bor."
     },
@@ -915,7 +919,9 @@
       "Erkak, 46 yosh (ko'kragi serjun, o'zini ayiq deb hisoblaydi)",
       "Ayol, 23 yosh (juda makkora, hammani bir-biriga soladi)",
       "Erkak, 31 yosh (qo'li qaltiraydi, pichoq bersang o'zini kesadi)",
-      "Erkak, 37 yosh (ovozini o'zgartirib hammani aldab yuradi)"
+      "Erkak, 37 yosh (ovozini o'zgartirib hammani aldab yuradi)",
+      "Ayol, 30 yosh (bepusht, lekin kayf qilishni hammadan zo'r biladi)",
+      "Erkak, 36 yosh (bepusht, lekin o'zini gigant deb biladi)"
     ],
     health: [
       "Surunkali gemorroy (o'tira olmaydi, faqat tik turib so'kinadi)",
@@ -1199,7 +1205,6 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  // Pick unique item across current game and previous game history
   function pickUniqueCard(pool, usedInCurrentGame, usedInPrevGame) {
     const fresh = pool.filter(item => !usedInCurrentGame.has(item) && !usedInPrevGame.has(item));
     const fallback = pool.filter(item => !usedInCurrentGame.has(item));
@@ -1691,7 +1696,7 @@
   };
 
   // =========================================================================
-  // 8. MODAL & NAVIGATION UI
+  // 8. MODAL, SHAME ROLES & DESTINY PREDICTION ENGINE
   // =========================================================================
   function openTargetModal(title, desc, targets, onSelect, selectedId = null) {
     document.getElementById("modalTitle").textContent = title;
@@ -1727,18 +1732,89 @@
     };
   });
 
+  function assignShameTitle(player, allMenOnly) {
+    const allText = `${player.traits.job} ${player.traits.bio} ${player.traits.health} ${player.traits.hobby} ${player.traits.fact} ${player.traits.baggage}`.toLowerCase();
+    if (allMenOnly) return "🏳️‍🌈 Bunkerning Bosh Geyi";
+    if (allText.includes("bepusht")) return "💦 Tekinga Kayf Qiluvchi (Bepusht)";
+    if (allText.includes("impotensiya")) return "🥀 Quruq Maqtanchoq (Impotent)";
+    if (allText.includes("gemorroy")) return "🔥 Ko'ti Kuygan Qorovul";
+    if (allText.includes("xoin") || allText.includes("tuhmat")) return "🐍 Ko'tiga Sotqin";
+    if (allText.includes("onlyfans") || allText.includes("sutenyor")) return "💋 Bunker Fohishaboshi";
+    if (allText.includes("spirt") || allText.includes("samogon") || allText.includes("alkash")) return "🍾 Alkash-Dalbayob";
+    if (allText.includes("qassob") || allText.includes("odam go'shti")) return "🥩 Odamlarni Shashlik Qiluvchi";
+    return "🤡 G'irt Chort va Parazit";
+  }
+
   function buildTrollPrediction(survivors, scenario) {
-    const names = survivors.map(s => s.name).join(", ");
-    const lines = survivors.map(s => {
-      return `• <b>${s.name}</b> (${s.traits.job}) — ${s.traits.health.toLowerCase()} ahvolda "${s.traits.baggage}" bilan kirib, baribir qovun tushirib yuradi.`;
+    const names = survivors.map(s => s.name).join(" va ");
+    const males = survivors.filter(s => s.traits.bio.toLowerCase().startsWith("erkak"));
+    const females = survivors.filter(s => s.traits.bio.toLowerCase().startsWith("ayol"));
+    const allMenOnly = survivors.length >= 2 && males.length === survivors.length;
+    const allWomenOnly = survivors.length >= 2 && females.length === survivors.length;
+    const hasInfertile = survivors.some(s =>
+      `${s.traits.bio} ${s.traits.health}`.toLowerCase().includes("bepusht") ||
+      `${s.traits.bio} ${s.traits.health}`.toLowerCase().includes("impotensiya")
+    );
+    const hasAlcohol = survivors.some(s =>
+      `${s.traits.baggage} ${s.traits.hobby} ${s.traits.health}`.toLowerCase().match(/spirt|samogon|alkash/)
+    );
+    const hasCannibal = survivors.some(s =>
+      `${s.traits.job} ${s.traits.fact}`.toLowerCase().match(/qassob|odam go'shti|somsapaz/)
+    );
+
+    let specialArcs = [];
+
+    if (allMenOnly) {
+      specialArcs.push(
+        `🏳️‍🌈 <b>GEYLAR BAZMI BOSHLANDI:</b> Bunkerga faqat erkaklar (${names}) kirib qoldi! Dastlabki 2 oy "biz jiddiy jo'ralarmiz" deb yurishadi, lekin 3-oyga borib zerikishdan va garmonlar bosimidan bular rasman <b>ko'kilar (geylar) juftligiga</b> aylanib ketadi. Insoniyat nasli esa abadiy qirilib bitdi!`
+      );
+    } else if (allWomenOnly) {
+      specialArcs.push(
+        `💅 <b>SOCH YULISH VA G'IYBAT:</b> Bunkerga faqat ayollar kirib qoldi — 1 haftada bir-birining sochini yulib, oxiri "er ham kerakmas" deb o'zaro yashay boshlashadi.`
+      );
+    }
+
+    if (hasInfertile) {
+      specialArcs.push(
+        `💦 <b>FARZAND YO'Q — FAQAT KAYF UCHUN:</b> Tarkibda bepushtlar borligi sababli bular insoniyatni tiklash haqida umuman bosh qotirmaydi. Bunkerda bola-chaqa tashvishi yo'q — <b>jinsiy aloqa 100% faqat kayf qilish, ermak va vaqt o'tkazish uchun</b> bo'ladi!`
+      );
+    }
+
+    if (hasAlcohol) {
+      specialArcs.push(
+        `🍾 <b>ALKASHLIK FINALI:</b> Ichkaridagi spirt va samogon zaxirasi bularning miyasini yeb bitiradi. Bir kecha bo'kib ichib, mastlikda "tashqarida nima bor ekan?" deb bunker eshigini ochib yuborishadi.`
+      );
+    }
+
+    if (hasCannibal) {
+      specialArcs.push(
+        `🥩 <b>SHASHLIK PARTI:</b> Tushonka tugashi bilan eng semiz yoki kuchsiz sherik "qurbonlikka" so'yilib, qozonga bosiladi.`
+      );
+    }
+
+    const personalRoasts = survivors.map(s => {
+      const role = assignShameTitle(s, allMenOnly);
+      return `• <b>${s.name}</b> [${role}] — ${s.traits.health.toLowerCase()} ahvolda "${s.traits.baggage}" bilan kirib, <b>${scenario.time}</b> davomida hammaning asabini sikib kun ko'radi.`;
     }).join("<br>");
 
     return `
-      <b>🔥 SHAFQATSIZ TROLL BASHORAT (${scenario.title}):</b><br>
-      Bunkerga kirgan <b>${names}</b> — aslida omon qolish jamoasi emas, g'irt sirk va jinnixona!
-      <b>${scenario.time}</b> ichida bularning yarimi asabdan portlaydi, qolganlari esa bir-birining bagajini o'marib, so'kinishib, xaromxo'rlik qilib oxirida baribir o'zini o'zi ko'mib tashlaydi.<br><br>
-      ${lines}
+      <b>🔮 TAQDIR BASHORATI (${scenario.title}):</b><br>
+      Bunkerga kirgan <b>${names}</b> — aslida qutqaruv jamoasi emas, g'irt sirk va jinnixona!<br><br>
+      ${specialArcs.length ? specialArcs.join("<br><br>") + "<br><br>" : ""}
+      <b>🎭 SHARMANDALI ROLLAR TAQSIMOTI:</b><br>
+      ${personalRoasts}
     `;
+  }
+
+  function buildKickedDeathStory(player, idx) {
+    const stories = [
+      `ko'chaga chiqishi bilan "${player.traits.baggage}" ni ko'tarib qochayotganda zombilar ko'tidan tishlab oldi.`,
+      `tashqarida "${player.traits.job}" ekanini aytib maqtanib turganida mutantlar tiriklayin g'ajib tashladi.`,
+      `bunker eshigi oldida "${player.traits.health.toLowerCase()}" dardidan bukchayib turganida radiatsiya qovurib qo'ydi.`,
+      `ko'chadagi daydi itlar va zombilar bilan olishaman deb, 3 soniyada shashlikka aylandi.`,
+      `"${player.traits.baggage}" bilan o'zini himoya qilmoqchi bo'ldi, lekin chortga o'xshab qoqilib tushib, chuvalchanglarga yem bo'ldi.`
+    ];
+    return stories[idx % stories.length];
   }
 
   // =========================================================================
@@ -1915,25 +1991,35 @@
 
       const survivors = roomData.players.filter(p => p.alive);
       const kicked = roomData.players.filter(p => !p.alive);
+      const males = survivors.filter(s => s.traits.bio.toLowerCase().startsWith("erkak"));
+      const allMenOnly = survivors.length >= 2 && males.length === survivors.length;
 
-      document.getElementById("finalSurvivorsList").innerHTML = survivors.map(p => `
-        <div class="board-player" style="border-color:var(--green);">
-          <div class="p-name">🏆 ${p.name}</div>
-          <div style="font-size:12px; color:#d4d4dc; line-height:1.45;">
-            <b>Kasbi:</b> ${p.traits.job} • <b>Bio:</b> ${p.traits.bio}<br>
-            <b>Sog'liq:</b> ${p.traits.health} • <b>Bagaj:</b> ${p.traits.baggage}<br>
-            <b>Sir:</b> ${p.traits.fact}
+      document.getElementById("finalSurvivorsList").innerHTML = survivors.map(p => {
+        const shameRole = assignShameTitle(p, allMenOnly);
+        return `
+          <div class="board-player" style="border-color:var(--green);">
+            <div class="p-name">
+              <span>🏆 ${p.name}</span>
+              <span class="badge-shame">${shameRole}</span>
+            </div>
+            <div style="font-size:12px; color:#d4d4dc; line-height:1.45;">
+              <b>Kasbi:</b> ${p.traits.job} • <b>Bio:</b> ${p.traits.bio}<br>
+              <b>Sog'liq:</b> ${p.traits.health} • <b>Bagaj:</b> ${p.traits.baggage}<br>
+              <b>Sir:</b> ${p.traits.fact}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       document.getElementById("finalVerdictBox").innerHTML = buildTrollPrediction(survivors, roomData.scenario);
 
       document.getElementById("finalKickedList").innerHTML = kicked.length
-        ? kicked.map(p => `
-            <div class="player-row" style="opacity:0.75;">
-              <span>💀 <b>${p.name}</b> (${p.traits.job})</span>
-              <span style="font-size:11px; color:var(--accent);">Tashqarida qoldi</span>
+        ? kicked.map((p, idx) => `
+            <div class="board-player kicked" style="opacity:0.85;">
+              <div class="p-name">💀 <b>${p.name}</b> <span style="font-size:11px; color:var(--accent);">(${p.traits.job})</span></div>
+              <div style="font-size:12px; color:#d4d4dc; line-height:1.4;">
+                Tashqarida qolgan ${p.name} ${buildKickedDeathStory(p, idx)}
+              </div>
             </div>
           `).join("")
         : `<div style="font-size:12px; color:var(--muted);">Hech kim haydalmadi.</div>`;
